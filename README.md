@@ -10,7 +10,7 @@ the ports in `.agent-kit/config.json`.
 1. Copy the kit into the project root (an existing file asks before it is replaced):
 
    ```bash
-   uvx copier copy --vcs-ref v0.1.0 https://github.com/overpas/agent-kit.git .
+   uvx copier copy --vcs-ref v0.1.1 https://github.com/overpas/agent-kit.git .
    ```
 
 2. Fill in the stubs. Copier never overwrites them:
@@ -20,9 +20,11 @@ the ports in `.agent-kit/config.json`.
    - `.claude/skills/code-conventions/`: the code, test and architecture rules of the project.
    - The part of `AGENTS.md` after `<!-- agent-kit:end -->`: the project rules, the setup and the
      Verification section with its levels and commands.
-3. Install the pre-commit hook: `git config core.hooksPath .agent-kit/hooks`, or call
+3. Exclude `.claude/` from the linters of the project: `.claude/workflows/feature-build.js` is a
+   workflow script with a top-level `return`, not a module.
+4. Install the pre-commit hook: `git config core.hooksPath .agent-kit/hooks`, or call
    `.agent-kit/hooks/pre-commit` from the hook that the project has.
-4. Commit. `python3 .agent-kit/check.py` must print nothing.
+5. Commit. `python3 .agent-kit/check.py` must print nothing.
 
 ## Update
 

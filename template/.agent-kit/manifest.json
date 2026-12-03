@@ -18,7 +18,7 @@
     ".claude/skills/impact-analysis/SKILL.md": "be4af392238970c1004c8536ec40c0b61962de5e177ed2e1e5655878329c273f",
     ".claude/skills/implement/SKILL.md": "435ac29f6957f5dd5a7e43a8a227b48b26d3623a2bb224d9b0c6b1f321a1a1d6",
     ".claude/skills/merge-branch/SKILL.md": "1e6955e3e521fe9fdec7aef5581f3be3741b9b61307bbc4f713c83eecf7eaa23",
-    ".claude/skills/what-do-you-think-i-will-have-problems-with/SKILL.md": "c29be748e642a73c0e8600c55f7df808fbd9d5014953bb32d8d31cd97640794c",
+    ".claude/skills/what-do-you-think-i-will-have-problems-with/SKILL.md": "f39b849b237e862c255b19fe03cebe230eb5765c87d2544b1d84603b9d89f77c",
     ".claude/workflows/feature-build.js": "d6126ab51b02b0cbfc98cc1c71c1976fce50f20c4c6563af3d9897b9ce4f78d6",
     "CLAUDE.md": "343aa72d3e62ce112e77d36c5f47ef60a01e8f81754e53ff63bf7f996d04799b",
     "scripts/docs-lint.py": "de1de56c87a9cd49b51ad9e6febb43693ba3ed8e6281eae4b2fc97a3b789f520",
