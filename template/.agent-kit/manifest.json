@@ -1,5 +1,5 @@
 {
-  "agents": "b20c4716af8a8fa42e702c3cfb7f4718e431f36630616c5ce42d60c571bb4037",
+  "agents": "0b7d1e692cb129de148d8d6bdb3923abddf4273172052d1ad0e85e6823641fc8",
   "files": {
     ".agent-kit/check.py": "fe266d122f7bb5292bc17a497004ff6794d51a7ae6b83799962f6130e5e723b9",
     ".agent-kit/hooks/pre-commit": "1a06d1268e7aff6a5e9eb73469346476513215cfc5c84231037f2e8170ed8363",

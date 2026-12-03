@@ -79,8 +79,8 @@ writing rules, but it may keep names, versions and dated facts when they are the
 - The workflows, agents, skills, hooks and agent scripts come from the agent kit, so that each
   project that uses the kit runs the same process. `.agent-kit/answers.yml` records the kit version.
 - Kit-owned files are byte-identical in each project: change them in the kit repository, release
-  a version and run `uvx copier update`. Enforced by: `.agent-kit/check.py`, which the
-  pre-commit hook and the integrity gate run.
+  a version and run `uvx copier update -a .agent-kit/answers.yml --vcs-ref <tag>`. Enforced by:
+  `.agent-kit/check.py`, which the pre-commit hook and the integrity gate run.
 - The project gives its stack details in `.agent-kit/config.json`, `.agent-kit/demo.md`, the
   code-conventions skill and the part of AGENTS.md after the kit block.
 

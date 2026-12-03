@@ -10,7 +10,7 @@ the ports in `.agent-kit/config.json`.
 1. Copy the kit into the project root (an existing file asks before it is replaced):
 
    ```bash
-   uvx copier copy --vcs-ref v0.1.1 https://github.com/overpas/agent-kit.git .
+   uvx copier copy --vcs-ref v0.1.2 https://github.com/overpas/agent-kit.git .
    ```
 
 2. Fill in the stubs. Copier never overwrites them:
@@ -29,7 +29,7 @@ the ports in `.agent-kit/config.json`.
 ## Update
 
 ```bash
-uvx copier update --vcs-ref <tag>
+uvx copier update -a .agent-kit/answers.yml --vcs-ref <tag>
 ```
 
 Copier replaces the kit-owned files, keeps the stubs and merges `AGENTS.md`, `.gitignore` and
