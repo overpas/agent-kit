@@ -13,18 +13,10 @@ the ports in `.agent-kit/config.json`.
    uvx copier copy --vcs-ref v0.1.2 https://github.com/overpas/agent-kit.git .
    ```
 
-2. Fill in the stubs. Copier never overwrites them:
-   - `.agent-kit/config.json`: the ports (see below).
-   - `.agent-kit/demo.md`: the test name format of each demo platform, the platform order, the
-     device limits and the files that a "before" worktree needs.
-   - `.claude/skills/code-conventions/`: the code, test and architecture rules of the project.
-   - The part of `AGENTS.md` after `<!-- agent-kit:end -->`: the project rules, the setup and the
-     Verification section with its levels and commands.
-3. Exclude `.claude/` from the linters of the project: `.claude/workflows/feature-build.js` is a
-   workflow script with a top-level `return`, not a module.
-4. Install the pre-commit hook: `git config core.hooksPath .agent-kit/hooks`, or call
-   `.agent-kit/hooks/pre-commit` from the hook that the project has.
-5. Commit. `python3 .agent-kit/check.py` must print nothing.
+2. In Claude Code, in the project, type `/edit-guidelines /setup`. The setup skill fills the stubs
+   (Copier keeps them on update), writes the verification gates, makes the lint strict, excludes
+   `.claude/` from the linters, installs the pre-commit hook and commits. It asks only for the
+   decisions. `/edit-guidelines` lets it write the protected stubs in that turn.
 
 ## Update
 
@@ -40,7 +32,7 @@ version.
 
 | Group | Files | On update |
 |---|---|---|
-| Kit-owned | `.claude/agents/`, `.claude/skills/` (except the stub), `.claude/hooks/`, `.claude/workflows/`, `scripts/feature-factory`, `scripts/impact-analysis`, `scripts/docs-lint.py`, `scripts/tests/` (kit tests), `.agent-kit/check.py`, `.agent-kit/hooks/`, `CLAUDE.md` | replaced |
+| Kit-owned | `.claude/agents/`, `.claude/skills/` (except the stub), `.claude/hooks/`, `.claude/workflows/`, `scripts/feature-factory`, `scripts/impact-analysis`, `scripts/setup`, `scripts/docs-lint.py`, `scripts/tests/` (kit tests), `.agent-kit/check.py`, `.agent-kit/hooks/`, `CLAUDE.md` | replaced |
 | Stubs | `.agent-kit/config.json`, `.agent-kit/demo.md`, `.claude/skills/code-conventions/` | never touched |
 | Shared | `AGENTS.md` (the kit block), `.claude/settings.json` (the kit values), `.gitignore` (the kit lines) | 3-way merge |
 | Project-only | everything else, for example the port scripts | not touched |

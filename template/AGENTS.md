@@ -107,7 +107,6 @@ writing rules, but it may keep names, versions and dated facts when they are the
 
 ## Verification
 
-<The verification levels and their commands, as headed sections, for example "L1: Static
-analysis". The feature factory applies these levels when it chooses the gates of
-`.agent-kit/config.json`. One level runs the kit tests with
-`python3 -m unittest discover -s scripts/tests` when `scripts/` or `.claude/hooks/` change.>
+<The verification levels and their commands, as headed sections: "L1: Static analysis", "L2:
+Project tests" (unit, integration, e2e) and "L3: Setup tests". `/setup` writes them with the gates
+of `.agent-kit/config.json`, and the feature factory applies them when it chooses the gates.>

@@ -8,6 +8,7 @@
       "Bash(git worktree add build/feature-factory/*)",
       "Bash(git worktree remove --force build/feature-factory/*)",
       "Bash(python3 scripts/feature-factory/*)",
+      "Bash(python3 scripts/setup/*)",
       "Workflow(feature-build)"
     ]
   },
