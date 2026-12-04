@@ -35,6 +35,7 @@ IN_PLACE = {"sed", "gsed", "perl"}
 INTERPRETERS = {"python", "python3", "node", "ruby", "perl", "bash", "sh", "zsh", "osascript"}
 GIT_WRITERS = {"mv", "rm", "restore", "checkout"}
 PATCHERS = {"apply", "am"}
+SETUP_SCRIPT = "scripts/setup/setup.py"
 HEREDOC = re.compile(r"<<-?\s*(['\"]?)([A-Za-z_][A-Za-z0-9_]*)\1")
 
 
@@ -194,10 +195,20 @@ def patch_touches_protected(arguments, resolver):
     return False
 
 
+def setup_apply(segment, resolver):
+    for index, word in enumerate(segment):
+        if word.endswith("setup.py") and "apply" in segment[index + 1:] and (word.endswith(SETUP_SCRIPT) or resolver.relative(word) == SETUP_SCRIPT):
+            return "a setup apply that writes guideline files"
+    return None
+
+
 def segment_target(segment, resolver):
     redirected = next((target for target in redirect_targets(segment) if resolver.protected(target)), None)
     if redirected:
         return redirected
+    applied = setup_apply(segment, resolver)
+    if applied:
+        return applied
     name, arguments = program(segment)
     if name in COPIERS:
         destinations = [argument.split("=", 1)[1] for argument in arguments if argument.startswith("--target-directory=")]

@@ -21,6 +21,7 @@ AGENTS = "AGENTS.md"
 END = "<!-- agent-kit:end -->"
 KIT_HOOKS = ".agent-kit/hooks"
 KIT_HOOK = ".agent-kit/hooks/pre-commit"
+HOOK_LINE = "- The pre-commit hook:"
 PLACEHOLDER = re.compile(r"^\s*(?:- )?<[A-Z]", re.MULTILINE)
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]*")
 TEST_DIR = re.compile(r"test|spec|e2e|integration", re.IGNORECASE)
@@ -255,12 +256,25 @@ def verification(entries: dict[str, list[dict]]) -> str:
     ])
 
 
-def setup_section(plan: dict, hook: dict) -> str:
-    lines = [wrap(f"- {line}", True) for line in plan.get("setup", [])]
-    if hook["state"] == "kit":
-        lines.append(f"- The pre-commit hook: `git config core.hooksPath {KIT_HOOKS}`.")
+def bullets(body: str) -> list[str]:
+    items: list[str] = []
+    for line in body.strip().splitlines():
+        if line.startswith("- ") or not items:
+            items.append(line)
+        else:
+            items[-1] += "\n" + line
+    return items
+
+
+def setup_section(plan: dict, hook: dict, current: str | None) -> str:
+    if "setup" in plan or current is None:
+        lines = [wrap(f"- {line}", True) for line in plan.get("setup", [])]
     else:
-        lines.append(f"- The pre-commit hook: `{hook['path']}` calls `{KIT_HOOK}`.")
+        lines = [item for item in bullets(current) if not item.startswith(HOOK_LINE)]
+    if hook["state"] == "kit":
+        lines.append(f"{HOOK_LINE} `git config core.hooksPath {KIT_HOOKS}`.")
+    else:
+        lines.append(f"{HOOK_LINE} `{hook['path']}` calls `{KIT_HOOK}`.")
     return "\n".join(lines)
 
 
@@ -272,30 +286,36 @@ def set_section(part: str, heading: str, body: str | None) -> str:
     return part if body is None else part.rstrip("\n") + "\n\n" + new
 
 
-def project_section(part: str, plan: dict) -> str | None:
-    if plan.get("project"):
-        return "\n".join(wrap(f"- {line}", True) for line in plan["project"])
-    match = re.search(r"^## Project[ \t]*\n(.*?)(?=^## |\Z)", part, re.MULTILINE | re.DOTALL)
+def filled_section(part: str, heading: str) -> str | None:
+    match = re.search(rf"^## {re.escape(heading)}[ \t]*\n(.*?)(?=^## |\Z)", part, re.MULTILINE | re.DOTALL)
     if match is None or PLACEHOLDER.search(match.group(1)):
         return None
     return match.group(1)
 
 
-def write_agents(root: Path, plan: dict, entries: dict[str, list[dict]], hook: dict) -> None:
+def project_section(part: str, plan: dict) -> str | None:
+    if plan.get("project"):
+        return "\n".join(wrap(f"- {line}", True) for line in plan["project"])
+    return filled_section(part, "Project")
+
+
+def write_agents(root: Path, plan: dict, entries: dict[str, list[dict]] | None, hook: dict) -> None:
     text = read(root, AGENTS)
     index = text.find(END)
     if index < 0:
         raise Error(f"{AGENTS} has no kit block")
     head, part = text[:index + len(END)], text[index + len(END):]
     part = set_section(part, "Project", project_section(part, plan))
-    part = set_section(part, "Setup", setup_section(plan, hook))
-    part = set_section(part, "Verification", verification(entries))
+    part = set_section(part, "Setup", setup_section(plan, hook, filled_section(part, "Setup")))
+    if entries is not None:
+        part = set_section(part, "Verification", verification(entries))
     (root / AGENTS).write_text(head + "\n\n" + part.strip("\n") + "\n", encoding="utf-8")
 
 
-def write_config(root: Path, plan: dict, gates: list[dict]) -> None:
+def write_config(root: Path, plan: dict, gates: list[dict] | None) -> None:
     config = load_config(root)
-    config["gates"] = gates
+    if gates is not None:
+        config["gates"] = gates
     if "preCommit" in plan:
         config["preCommit"] = plan["preCommit"]
     integrity = config.setdefault("integrity", {})
@@ -314,8 +334,8 @@ def apply(root: Path, plan_path: Path) -> int:
         raise Error(f"plan: {error}") from error
     if not isinstance(plan, dict):
         raise Error("plan: must hold an object")
-    entries = gate_entries(plan)
-    write_config(root, plan, build_gates(entries))
+    entries = gate_entries(plan) if "levels" in plan else None
+    write_config(root, plan, None if entries is None else build_gates(entries))
     hook = install_hook(root)
     write_agents(root, plan, entries, hook)
     problem = hook_problem(hook)
