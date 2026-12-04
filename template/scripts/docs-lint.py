@@ -9,6 +9,9 @@ from pathlib import Path
 
 
 CONFIG = ".agent-kit/config.json"
+MANIFEST = ".agent-kit/manifest.json"
+BEGIN = "<!-- agent-kit:begin -->"
+END = "<!-- agent-kit:end -->"
 SOURCES = ("user", "external", "measured")
 REASON = re.compile(
     r"\b(?:why|because|so that|since|otherwise|to avoid|or else|unless|until|so)\b", re.IGNORECASE
@@ -110,9 +113,21 @@ def lint(text, names, base=None, module=None):
     return sorted(set(findings))
 
 
-def staged_markdown(root):
+def kit_files(root):
+    path = root / MANIFEST
+    return set(json.loads(path.read_text(encoding="utf-8")).get("files", {})) if path.is_file() else None
+
+
+def without_kit_block(text):
+    start, end = text.find(BEGIN), text.find(END)
+    if start < 0 or end < start:
+        return text
+    return text[:start] + "\n" * text.count("\n", start, end) + text[end:]
+
+
+def staged_markdown(root, kit):
     paths = git(root, "diff", "--cached", "--name-only", "--diff-filter=ACMR").splitlines()
-    return [path for path in paths if path.endswith(".md")]
+    return [path for path in paths if path.endswith(".md") and path not in kit]
 
 
 def main(argv):
@@ -123,7 +138,10 @@ def main(argv):
     if argv:
         documents = [(path, Path(path).read_text(encoding="utf-8"), Path(path).resolve().parent) for path in argv]
     else:
-        documents = [(path, git(root, "show", f":{path}"), (root / path).parent) for path in staged_markdown(root)]
+        kit = kit_files(root)
+        documents = [(path, git(root, "show", f":{path}"), (root / path).parent) for path in staged_markdown(root, kit or set())]
+        if kit is not None:
+            documents = [(path, without_kit_block(text), base) for path, text, base in documents]
     for path, text, base in documents:
         for number, check, detail in lint(text, names, base, module):
             print(f"{path}:{number}: [{check}] {detail}")

@@ -82,6 +82,17 @@ class DocsLintTest(unittest.TestCase):
             output = subprocess.run([sys.executable, str(_LINT)], cwd=root, capture_output=True, text=True, check=True).stdout
             self.assertIn("[now] today", output)
 
+    def test_a_project_skips_the_staged_kit_files_and_the_kit_block(self):
+        with _repo() as root:
+            (root / ".agent-kit/manifest.json").write_text(json.dumps({"files": {"kit.md": "digest"}}), encoding="utf-8")
+            (root / "kit.md").write_text("It works today.\n", encoding="utf-8")
+            (root / "AGENTS.md").write_text("<!-- agent-kit:begin -->\nIt works today.\n<!-- agent-kit:end -->\n\nIt fails today.\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(root), "add", "kit.md", "AGENTS.md"], check=True)
+
+            output = subprocess.run([sys.executable, str(_LINT)], cwd=root, capture_output=True, text=True, check=True).stdout
+
+            self.assertEqual("AGENTS.md:5: [now] today\n", output)
+
     def test_flags_module_paths_and_names_inside_code_with_spaces(self):
         with _repo() as root:
             output = _lint(root, "The `@core/sync` module has `AccountStore.load(id): Result<Unit>`.\n")
