@@ -9,7 +9,7 @@
     ".claude/agents/demo.md": "be4032b407900fabb6213190bca9cadc08d2105e176cc8c9997e8ffd823f6e46",
     ".claude/agents/impact-analyst.md": "8763b4d7ec5cd74c1c6e1c60562a71dbe04b3b74b29a09c59be397b5721b7116",
     ".claude/agents/verifier.md": "f0eee5e35ee34ebb59e4363a6cf6327e426b0261bead183582f7479e8f9f780b",
-    ".claude/hooks/guidelines-guard.py": "25829521377d5a738931540f51e7e62ee8111b2f5d61cf6026e2fc19874490b8",
+    ".claude/hooks/guidelines-guard.py": "af3c65a75f16af68713c73bf6bc250affaaf75a1d080165350d4c227fc71619e",
     ".claude/skills/edit-guidelines/SKILL.md": "f279cd8ed6c02e2d5189c0cfa4db054d903d9f58910838a99669965040b44fab",
     ".claude/skills/feature-factory/SKILL.md": "980a8bfbc67ca54a1cc8358822ba1f916d2790e981246f4232ad99961cdabd49",
     ".claude/skills/feature-factory/references/decision-board.html": "5bab429f50d0d48442534dbf4a13196ed2108317a21c3d65b97056e390b71220",
@@ -29,16 +29,16 @@
     "scripts/feature-factory/guard.py": "e9070c4dd34565f4be3e5a3fdd05b1338ce4a2b73ae2dde4c076d9bcec1f219a",
     "scripts/impact-analysis/impact.py": "fd5580870c3988f539aa2a87e8a1ac5a362166c84300e8717b53e365dd99f892",
     "scripts/impact-analysis/report.html": "34bf9be276fdcbd5d30465c88add0087097f83d5b3a33ff10425ccf0e6a76c30",
-    "scripts/setup/setup.py": "6b777eb2b327d4415e881c59d784b8dd049dc9b5f32ac35584b0ee31cbd75583",
+    "scripts/setup/setup.py": "934cdf9a48e6080aba294639f25ccca10656e319c41bce8698b83f924f7dd139",
     "scripts/tests/test_agent_kit_check.py": "e45f530094a259ec6ded34564f200ba591e51fc28f001132c82d611946763445",
     "scripts/tests/test_docs_lint.py": "a3b86e06c6e501b295f3add8e233a478e1efb14c55b5167dc0e37e6b6a2ca7c2",
     "scripts/tests/test_feature_build.py": "74d538cd06942e36e03a2f38f0b01a539dda8eef614cebe18c98cda3d2c5bbb2",
     "scripts/tests/test_feature_capture.py": "982846cefb59473f50a6902d1494733d2aee0c6607385605aeb4943fc20a7d7b",
     "scripts/tests/test_feature_gates.py": "ffdff48a15013b0b3126d365c833df9840f7a140dc15227fd366b57cc9965062",
     "scripts/tests/test_feature_guard.py": "609e324c28e334f44bd44a6eecf3e55ea20739a0195aec6159b86aecfdc3d2c6",
-    "scripts/tests/test_guidelines_guard.py": "c27c1dba0e211534fc7b8c66186b5a595dd5f3bb36177aa799a059f2062b49b7",
+    "scripts/tests/test_guidelines_guard.py": "64f7d57acea0a32e07d5f3ebf95db02c1ea208ecff1134eb836dd857d9c07bd0",
     "scripts/tests/test_impact_analysis.py": "9fe504c7e525d31a1b72205b4e0920cfc9608d78049eed86a028ab3e41f9e6cb",
-    "scripts/tests/test_setup.py": "651c03f7fb90f509926f49d34c635dee9ca53c60dd38ce45efe3b8667f3d03ed"
+    "scripts/tests/test_setup.py": "2cbcbf1167051aa974f628359c982ba0a6cfa613f68f1ca88aee34d33d7dc4f5"
   },
   "gitignore": [
     ".claude/worktrees/",

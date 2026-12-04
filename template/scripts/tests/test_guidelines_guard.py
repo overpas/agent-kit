@@ -159,6 +159,9 @@ class BashTests(unittest.TestCase):
                 "git -C . rm .claude/agents/demo.md",
                 "git apply fix.patch",
                 "cd /tmp && FOO=1 echo x > " + str(root / "CLAUDE.md"),
+                "python3 scripts/setup/setup.py apply /tmp/plan.json",
+                "scripts/setup/setup.py --root . apply plan.json",
+                "cd /tmp && python3 " + str(root / "scripts/setup/setup.py") + " apply plan.json",
             ]
 
             results = {command: _guard(_bash(command, root)) for command in commands}
@@ -179,6 +182,8 @@ class BashTests(unittest.TestCase):
                 "echo x > build/out.txt 2>&1",
                 "rm -rf .claude/worktrees/x",
                 "python3 -m unittest scripts/tests/test_guidelines_guard.py",
+                "python3 scripts/setup/setup.py scan --json",
+                "python3 scripts/setup/setup.py verify",
             ]
 
             results = {command: _guard(_bash(command, root)) for command in commands}

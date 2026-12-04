@@ -150,6 +150,19 @@ class SetupTest(unittest.TestCase):
         self.assertIn("## Project\n\n- Use the rule.", text)
         self.assertIn("## Release\n\n- Tag it.", text)
 
+    def test_a_second_partial_apply_keeps_what_it_leaves_out(self):
+        self.run_main("apply", self.plan({"levels": {"static": [{"id": "lint", "command": ["tools/lint"]}]}, "setup": ["The build tool."]}))
+
+        code, output = self.run_main("apply", self.plan({"project": ["Use tabs."]}))
+
+        config = json.loads((self.root / setup.CONFIG).read_text(encoding="utf-8"))
+        text = (self.root / setup.AGENTS).read_text(encoding="utf-8")
+        self.assertEqual((0, ""), (code, output))
+        self.assertEqual(["lint", "kit-tests"], [gate["id"] for gate in config["gates"]])
+        self.assertIn("## Project\n\n- Use tabs.", text)
+        self.assertIn("- The build tool.", text)
+        self.assertIn("- `tools/lint`, when code changed.", text)
+
     def test_apply_installs_the_hook_and_reports_a_foreign_one(self):
         self.run_main("apply", self.plan({}))
         self.assertEqual(".agent-kit/hooks", _git(self.root, "config", "--get", "core.hooksPath").strip())
