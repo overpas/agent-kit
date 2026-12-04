@@ -18,6 +18,8 @@
     ".claude/skills/impact-analysis/SKILL.md": "be4af392238970c1004c8536ec40c0b61962de5e177ed2e1e5655878329c273f",
     ".claude/skills/implement/SKILL.md": "435ac29f6957f5dd5a7e43a8a227b48b26d3623a2bb224d9b0c6b1f321a1a1d6",
     ".claude/skills/merge-branch/SKILL.md": "1e6955e3e521fe9fdec7aef5581f3be3741b9b61307bbc4f713c83eecf7eaa23",
+    ".claude/skills/setup/SKILL.md": "71daac20d96004e19911ae4e538c54edb51fff101ce99d070b62172c74e4e976",
+    ".claude/skills/setup/references/defaults.md": "f960455044701b814b1e1e5c4f2cefd6a9ea1ecef4460e1aabae2501d15e34eb",
     ".claude/skills/what-do-you-think-i-will-have-problems-with/SKILL.md": "f39b849b237e862c255b19fe03cebe230eb5765c87d2544b1d84603b9d89f77c",
     ".claude/workflows/feature-build.js": "d6126ab51b02b0cbfc98cc1c71c1976fce50f20c4c6563af3d9897b9ce4f78d6",
     "CLAUDE.md": "343aa72d3e62ce112e77d36c5f47ef60a01e8f81754e53ff63bf7f996d04799b",
@@ -27,6 +29,7 @@
     "scripts/feature-factory/guard.py": "e9070c4dd34565f4be3e5a3fdd05b1338ce4a2b73ae2dde4c076d9bcec1f219a",
     "scripts/impact-analysis/impact.py": "fd5580870c3988f539aa2a87e8a1ac5a362166c84300e8717b53e365dd99f892",
     "scripts/impact-analysis/report.html": "34bf9be276fdcbd5d30465c88add0087097f83d5b3a33ff10425ccf0e6a76c30",
+    "scripts/setup/setup.py": "6b777eb2b327d4415e881c59d784b8dd049dc9b5f32ac35584b0ee31cbd75583",
     "scripts/tests/test_agent_kit_check.py": "e45f530094a259ec6ded34564f200ba591e51fc28f001132c82d611946763445",
     "scripts/tests/test_docs_lint.py": "ecd400bac16e376a8607a8204f8e5464d2e36ca74e845bdf84273f81d4180df1",
     "scripts/tests/test_feature_build.py": "74d538cd06942e36e03a2f38f0b01a539dda8eef614cebe18c98cda3d2c5bbb2",
@@ -34,7 +37,8 @@
     "scripts/tests/test_feature_gates.py": "ffdff48a15013b0b3126d365c833df9840f7a140dc15227fd366b57cc9965062",
     "scripts/tests/test_feature_guard.py": "609e324c28e334f44bd44a6eecf3e55ea20739a0195aec6159b86aecfdc3d2c6",
     "scripts/tests/test_guidelines_guard.py": "c27c1dba0e211534fc7b8c66186b5a595dd5f3bb36177aa799a059f2062b49b7",
-    "scripts/tests/test_impact_analysis.py": "9fe504c7e525d31a1b72205b4e0920cfc9608d78049eed86a028ab3e41f9e6cb"
+    "scripts/tests/test_impact_analysis.py": "9fe504c7e525d31a1b72205b4e0920cfc9608d78049eed86a028ab3e41f9e6cb",
+    "scripts/tests/test_setup.py": "651c03f7fb90f509926f49d34c635dee9ca53c60dd38ce45efe3b8667f3d03ed"
   },
   "gitignore": [
     ".claude/worktrees/",
@@ -69,6 +73,7 @@
         "Bash(git worktree add build/feature-factory/*)",
         "Bash(git worktree remove --force build/feature-factory/*)",
         "Bash(python3 scripts/feature-factory/*)",
+        "Bash(python3 scripts/setup/*)",
         "Workflow(feature-build)"
       ]
     },
