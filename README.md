@@ -68,8 +68,10 @@ are the problems.
   and optional `device`, `preflight` and `timeout`.
 - `impact`: `scoring` (importance levels, kinds, thresholds), `paths` (`security`, `areas`,
   `userFacing`, `test`, `moduleMarkers` (file name globs: each folder with a match is a module),
-  `moduleExclude`) and `dependencies` (a command with `--base --head` that prints the dependency
-  list as JSON).
+  `moduleFolders` (folder globs, one per path segment: each folder that matches is a module),
+  `moduleExclude`; without module rules the report shows modules as not defined) and
+  `dependencies` (a command with `--base --head` that prints the dependency list as JSON).
+  `scripts/impact-analysis/impact.py modules` prints the modules of the rules.
 - `docs`: `codeSuffixes` and `modulePattern` for `scripts/docs-lint.py`.
 - `preCommit`: the commands that the pre-commit hook runs last.
 
