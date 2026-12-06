@@ -67,8 +67,9 @@ are the problems.
   with `testExitCode`, `video`, `stills` and `captions`, or `{"status": "env-error"}` with exit 3),
   and optional `device`, `preflight` and `timeout`.
 - `impact`: `scoring` (importance levels, kinds, thresholds), `paths` (`security`, `areas`,
-  `userFacing`, `test`, `moduleMarkers`, `moduleExclude`) and `dependencies` (a command with
-  `--base --head` that prints the dependency list as JSON).
+  `userFacing`, `test`, `moduleMarkers` (file name globs: each folder with a match is a module),
+  `moduleExclude`) and `dependencies` (a command with `--base --head` that prints the dependency
+  list as JSON).
 - `docs`: `codeSuffixes` and `modulePattern` for `scripts/docs-lint.py`.
 - `preCommit`: the commands that the pre-commit hook runs last.
 
