@@ -119,3 +119,11 @@ rules, but it may keep names, versions and dated facts when they are the lesson.
 
 `python3 template/scripts/docs-lint.py <file>...` on each changed markdown file. Obey "Docs" for
 its findings.
+
+### L4: Agent evals
+
+Agents read the skill text, and no unit test shows how they read it. So, when a change under
+`template/.claude/skills/` touches the behavior that an eval in `tests/evals/` checks, run that eval
+with the commit before the change as the baseline:
+`python3 tests/evals/<eval>/run.py --baseline <commit>`. Each run starts paid `claude -p`
+sessions, so L1 does not run it.
