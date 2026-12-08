@@ -165,6 +165,17 @@ def drift(root: Path) -> list[str]:
     return lines or ([] if completed.returncode == 0 else ["the drift check failed"])
 
 
+def default_branch(root: Path) -> str | None:
+    remote = git(root, "symbolic-ref", "--quiet", "--short", "refs/remotes/origin/HEAD")
+    return remote.split("/", 1)[1] if "/" in remote else None
+
+
+def branch_name(root: Path, name: object) -> str:
+    if not isinstance(name, str) or not name or git(root, "check-ref-format", "--branch", name) != name:
+        raise Error(f"plan: baseBranch {name!r} is not a branch name")
+    return name
+
+
 def project_part(text: str) -> str:
     index = text.find(END)
     return text[index + len(END):] if index >= 0 else text
@@ -197,7 +208,12 @@ def scan(root: Path, as_json: bool) -> int:
     drifted = drift(root)
     problems = stub_problems(root) + [line for line in [hook_problem(hook)] if line] + [f"drift: {line}" for line in drifted]
     if as_json:
-        print(json.dumps({"open": problems, "suffixes": suffixes(files), "testDirs": test_dirs(files), "hook": hook, "drift": drifted}, indent=2))
+        try:
+            base = load_config(root).get("baseBranch")
+        except Error:
+            base = None
+        facts = {"open": problems, "suffixes": suffixes(files), "testDirs": test_dirs(files), "hook": hook, "drift": drifted, "baseBranch": base, "defaultBranch": default_branch(root)}
+        print(json.dumps(facts, indent=2))
     else:
         for line in problems:
             print(line)
@@ -344,6 +360,8 @@ def write_config(root: Path, plan: dict, gates: list[dict] | None) -> None:
     config = load_config(root)
     if gates is not None:
         config["gates"] = gates
+    if "baseBranch" in plan:
+        config["baseBranch"] = branch_name(root, plan["baseBranch"])
     if "preCommit" in plan:
         config["preCommit"] = plan["preCommit"]
     integrity = config.setdefault("integrity", {})

@@ -19,6 +19,8 @@ _STACK = re.compile(
     re.IGNORECASE,
 )
 
+_BRANCH_MAIN = re.compile(r"\bmain\b(?! checkout| worktree| user journeys|-thread)")
+
 
 def _skip_if_exists():
     lines = (_KIT / "copier.yml").read_text(encoding="utf-8").splitlines()
@@ -53,6 +55,15 @@ class KitTest(unittest.TestCase):
             if path.is_file() and not path.is_symlink() and "__pycache__" not in path.parts:
                 for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
                     if _STACK.search(line):
+                        found.append(f"{path.relative_to(_TEMPLATE)}:{number}: {line.strip()}")
+        self.assertEqual([], found)
+
+    def test_template_text_takes_the_base_branch_from_the_config(self):
+        found = []
+        for path in sorted(_TEMPLATE.rglob("*.md")):
+            if not path.is_symlink():
+                for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                    if _BRANCH_MAIN.search(line) and "`baseBranch`" not in line:
                         found.append(f"{path.relative_to(_TEMPLATE)}:{number}: {line.strip()}")
         self.assertEqual([], found)
 

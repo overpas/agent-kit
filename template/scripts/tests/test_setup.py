@@ -99,6 +99,28 @@ class SetupTest(unittest.TestCase):
         self.assertEqual({"src/test": 1, "web": 1}, facts["testDirs"])
         self.assertEqual({"state": "none"}, facts["hook"])
 
+    def test_scan_json_gives_the_base_branch_and_the_default_branch_of_the_remote(self):
+        self.assertEqual((None, None), self.scan_branches())
+
+        _write(self.root, setup.CONFIG, json.dumps({"baseBranch": "main", "gates": []}))
+        _git(self.root, "symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/develop")
+
+        self.assertEqual(("main", "develop"), self.scan_branches())
+
+    def scan_branches(self):
+        facts = json.loads(self.run_main("scan", "--json")[1])
+        return facts["baseBranch"], facts["defaultBranch"]
+
+    def test_apply_writes_the_base_branch_and_rejects_a_bad_name(self):
+        self.assertEqual((0, ""), self.run_main("apply", self.plan({"baseBranch": "develop"})))
+        self.assertEqual("develop", json.loads((self.root / setup.CONFIG).read_text(encoding="utf-8"))["baseBranch"])
+
+        for name in ("", "bad name", "a..b", 1):
+            code, output = self.run_main("apply", self.plan({"baseBranch": name}))
+            self.assertEqual(2, code, name)
+            self.assertIn("is not a branch name", output)
+        self.assertEqual("develop", json.loads((self.root / setup.CONFIG).read_text(encoding="utf-8"))["baseBranch"])
+
     def test_apply_orders_the_gates_by_level_and_adds_the_kit_tests(self):
         plan = self.plan({
             "levels": {

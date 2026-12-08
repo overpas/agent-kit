@@ -1,4 +1,5 @@
 {
+  "baseBranch": "main",
   "gates": [],
   "uiGates": [],
   "integrity": {

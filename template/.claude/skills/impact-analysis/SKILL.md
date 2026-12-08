@@ -11,9 +11,8 @@ The feature-build workflow ends with this analysis. This skill runs it on any ra
 ## 1. Range
 
 - Head: the second argument, else `HEAD`.
-- Base: the first argument, else the merge base of the head with `main` or `develop`, whichever
-  merge base is the newer commit. When the user names a branch as the base, use its merge base with
-  the head. A two-dot diff against a branch tip that moved also counts the reverse of its new
+- Base: the first argument, else the merge base of the head with the base branch of the Git rules
+  of AGENTS.md. When the user names a branch as the base, use its merge base with the head. A two-dot diff against a branch tip that moved also counts the reverse of its new
   commits.
 - Slug: the head branch name in lowercase words joined by hyphens, else the short head commit.
 

@@ -50,6 +50,8 @@ All ports are in `.agent-kit/config.json`. A command is a list of arguments; a f
 a `/` is relative to the project root. A port fails with a non-zero exit code, and its stdout lines
 are the problems.
 
+- `baseBranch`: the branch that new work starts from and merges into, `main` when absent. The Git
+  rules of `AGENTS.md`, the feature factory and the merge and impact skills use it.
 - `gates`: the verification gates, in run order. Each has `id`, `command`, `level`, `when`, and
   optionally `timeout` (seconds), `needs` (gate ids that must pass first), `preflight` (a command
   that prints the missing tools), `device`, `retries`, `envError` (a regex of the output that makes

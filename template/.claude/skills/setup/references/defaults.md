@@ -18,6 +18,13 @@ The gates run in this order, so that the cheap checks fail first:
 Integration and e2e gates run only after static analysis and unit tests pass, because they are
 slow. Enforced by: `scripts/tests/test_setup.py`.
 
+## Base branch
+
+The base branch is the branch that new work starts from and merges into. Default: the
+`defaultBranch` of the scan, the default branch of the remote, else `main`. Put it in `baseBranch`
+of the plan when it is not the `baseBranch` of the scan. Enforced by:
+`scripts/tests/test_setup.py`.
+
 ## Strict lint
 
 - Turn on the strictest preset of each linter, and make each warning an error, because a rule that
@@ -65,6 +72,7 @@ modules, such as generated code. Enforced by: `scripts/tests/test_impact_analysi
     "e2e": [{"id": "e2e-tests", "command": ["<command>"], "when": "user-facing behavior changed"}],
     "setup": []
   },
+  "baseBranch": "<branch>",
   "preCommit": [["<command>", "<argument>"]],
   "codeSuffixes": ["<suffix>"],
   "testPath": "<regex of test file paths>",

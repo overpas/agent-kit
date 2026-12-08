@@ -33,7 +33,7 @@ step 5, no step asks the user anything.
 
 - Invoke `code-conventions`.
 - Obey the Git rules of AGENTS.md: enter a worktree if the session is in the main checkout, then
-  create the branch `<slug>` from `main`, or from the base that the user names.
+  create the branch `<slug>` from the base branch, or from the base that the user names.
 
 ## 1. Functionality brainstorm
 

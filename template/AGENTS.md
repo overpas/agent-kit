@@ -11,8 +11,8 @@
   elements/points. It pertains to explaining what you did, explaining different options to choose,
   or anything else. Any complex piece of information should consist of 1-4 root level elements,
   which in their turn can be expanded or broken down further, if prompted or required.
-- Always start work in a new git branch from `main`, unless the user names another base branch.
-  Obey "Git".
+- Always start work in a new git branch from the base branch, unless the user names another base
+  branch. Obey "Git".
 - Don't leave any files unstaged and uncommitted. Either stage and commit or add to `.gitignore` if
   it makes sense.
 - Before planning a change, read the decision records in `docs/decisions/` that concern it. Write
@@ -66,8 +66,11 @@ writing rules, but it may keep names, versions and dated facts when they are the
   sessions in one checkout break each other's branches and uncommitted changes.
 - If the session is in the main checkout, call `EnterWorktree` first. If it is already in a
   worktree, stay there and do not create a nested worktree.
-- In the worktree, create a new branch from `main` (or the base branch that the user names):
-  `git checkout -b <branch> main`.
+- The base branch is `baseBranch` in `.agent-kit/config.json`, else `main`. Each base and merge
+  target of the kit rules is this branch, so that a project that develops on another branch has no
+  rule that conflicts with it.
+- In the worktree, create a new branch from the base branch (or the base branch that the user
+  names): `git checkout -b <branch> <base branch>`.
 - One branch per session, unless the user deviates from initial topic - in this case ask the user if
   you should continue working in the same branch or create a new one.
 - At the end commit all the work. Keep the branch and report its name. Do not merge it, unless the

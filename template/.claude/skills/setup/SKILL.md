@@ -26,7 +26,8 @@ verification. It does the mechanical work and asks the user only for the decisio
 ## 1. Scan
 
 - Run `python3 scripts/setup/setup.py scan --json`. It gives the open items, the file suffixes,
-  the test folders, the hook state and the drift.
+  the test folders, the hook state, the drift, the base branch and the default branch of the
+  remote.
 - Read the build files, the linter configs, the CI files and the test folders that it points at.
   Find the stack, the linters, the test commands and the conventions of the code.
 - Find the module of the stack, as the defaults reference defines it, and the rule that finds it.
@@ -46,10 +47,10 @@ Each round holds 1-4 questions. Skip a question when the scan answers it.
 
 ## 3. Write
 
-- Write a plan file in the scratchpad and run
-  `python3 scripts/setup/setup.py apply <plan>`. It writes the gates, the integrity, docs and
-  module values of `.agent-kit/config.json`, the Project, Setup and Verification sections of AGENTS.md, and
-  installs the pre-commit hook. The plan format is in the defaults reference.
+- Write a plan file in the scratchpad and run `python3 scripts/setup/setup.py apply <plan>`. It
+  writes the base branch, the gates, the integrity, docs and module values of
+  `.agent-kit/config.json`, the Project, Setup and Verification sections of AGENTS.md, and installs
+  the pre-commit hook. The plan format is in the defaults reference.
 - If `apply` reports a hook of the project, add a call to `.agent-kit/hooks/pre-commit` to it.
 - Write the lint config, its baseline and the sample tests that the user accepted.
 - Exclude `.claude/` from each linter, because `.claude/workflows/` holds workflow scripts with a
