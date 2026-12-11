@@ -51,6 +51,14 @@
     "enabledPlugins": {
       "ponytail@ponytail": true
     },
+    "extraKnownMarketplaces": {
+      "ponytail": {
+        "source": {
+          "repo": "DietrichGebert/ponytail",
+          "source": "github"
+        }
+      }
+    },
     "hooks": {
       "PreToolUse": [
         {
