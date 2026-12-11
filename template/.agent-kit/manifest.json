@@ -1,5 +1,5 @@
 {
-  "agents": "1568452acb341cab22a98860b4a5b1b16b58746a55b0175e365874efdce15f2c",
+  "agents": "d55a0109d8775f9dec597ce3332157fe4b5fc74515162a6b00ea020aa14f15bf",
   "files": {
     ".agent-kit/check.py": "fe266d122f7bb5292bc17a497004ff6794d51a7ae6b83799962f6130e5e723b9",
     ".agent-kit/hooks/pre-commit": "1a06d1268e7aff6a5e9eb73469346476513215cfc5c84231037f2e8170ed8363",
@@ -18,7 +18,7 @@
     ".claude/skills/impact-analysis/SKILL.md": "86616b7124858743e0c68de6bc5026eb6cbf6b931ab74e081dc13436f7971cb6",
     ".claude/skills/implement/SKILL.md": "435ac29f6957f5dd5a7e43a8a227b48b26d3623a2bb224d9b0c6b1f321a1a1d6",
     ".claude/skills/merge-branch/SKILL.md": "1fbdd4c76cc43d606750a3bfc32f8adf39cc55ed9c65429a601d97adf8dce67e",
-    ".claude/skills/setup/SKILL.md": "e45e5594c5717e18f71859b7464c569c12a0019df312fdfdffafd609e371e110",
+    ".claude/skills/setup/SKILL.md": "a2624acfbcc0072c34aed51b5267da5c8461c1aadfbcd867ff9acf42d5089101",
     ".claude/skills/setup/references/defaults.md": "1f89dd3bcffffcb5c897c4253fc7c538ad935679fd5ed3230f2cc9369a9d983e",
     ".claude/skills/what-do-you-think-i-will-have-problems-with/SKILL.md": "f39b849b237e862c255b19fe03cebe230eb5765c87d2544b1d84603b9d89f77c",
     ".claude/workflows/feature-build.js": "d6126ab51b02b0cbfc98cc1c71c1976fce50f20c4c6563af3d9897b9ce4f78d6",
@@ -50,6 +50,14 @@
   "settings": {
     "enabledPlugins": {
       "ponytail@ponytail": true
+    },
+    "extraKnownMarketplaces": {
+      "ponytail": {
+        "source": {
+          "repo": "DietrichGebert/ponytail",
+          "source": "github"
+        }
+      }
     },
     "hooks": {
       "PreToolUse": [
