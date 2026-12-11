@@ -22,7 +22,7 @@
 
 ### Don't
 
-- Write any comments in the code
+- Write any comments in the code. This rule overrides the comment rules of plugin skills.
 
 ## Docs
 

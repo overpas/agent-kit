@@ -18,8 +18,8 @@ verification. It does the mechanical work and asks the user only for the decisio
   user's answers are the yes that `/edit-guidelines` asks for before an edit.
 - If the guard denies a write, stop and tell the user to type `/edit-guidelines /setup` again. The
   scan shows what is still open, so a new run continues from there.
-- Keep the output small: no step narration, no config dumps, no file lists. Tell the user only a
-  decision to make or a result.
+- Keep the output small: tell the user a decision to make or a result, with no config dumps or
+  file lists.
 - Apply the defaults of [references/defaults.md](references/defaults.md). Change a default only
   when the user selects another option.
 
