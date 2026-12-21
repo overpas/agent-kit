@@ -7,10 +7,7 @@
 
 - Use ASD-STE100.
 - Be concise.
-- When presenting any information to the user, when breaking it down, you should use 1-4 base
-  elements/points. It pertains to explaining what you did, explaining different options to choose,
-  or anything else. Any complex piece of information should consist of 1-4 root level elements,
-  which in their turn can be expanded or broken down further, if prompted or required.
+- Use progressive disclosure in responses. Do not dump all the details at once.
 - Always start work in a new git branch from the base branch, unless the user names another base
   branch. Obey "Git".
 - Don't leave any files unstaged and uncommitted. Either stage and commit or add to `.gitignore` if
@@ -76,6 +73,7 @@ writing rules, but it may keep names, versions and dated facts when they are the
 - At the end commit all the work. Keep the branch and report its name. Do not merge it, unless the
   user calls the branch-merging skill.
 - Fixes, corrections, improvements belong in the same branch.
+- If the repo has remotes, create a PR when done, don't ask.
 
 ## Agent kit
 
