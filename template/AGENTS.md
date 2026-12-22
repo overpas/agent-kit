@@ -73,7 +73,7 @@ writing rules, but it may keep names, versions and dated facts when they are the
 - At the end commit all the work. Keep the branch and report its name. Do not merge it, unless the
   user calls the branch-merging skill.
 - Fixes, corrections, improvements belong in the same branch.
-- If the repo has remotes, create a PR when done, don't ask.
+- If the repo has remotes, create a PR when done.
 
 ## Agent kit
 
