@@ -1,5 +1,5 @@
 export const meta = {
-  name: 'feature-build',
+  name: 'build',
   description: 'Implement, verify, review and demo an approved feature factory or /implement plan without human input',
   whenToUse: 'Started by /feature-factory or /implement after the plan. Run again with the same args to continue a stopped build.',
   phases: [

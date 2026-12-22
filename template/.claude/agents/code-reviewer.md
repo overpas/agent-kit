@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Reviews a finished feature factory branch for intent, project conventions, bugs and vulnerabilities, cheating and redundancy, and returns findings with severity high, medium or low. Started by the feature-build workflow.
+description: Reviews a finished feature factory branch for intent, project conventions, bugs and vulnerabilities, cheating and redundancy, and returns findings with severity high, medium or low. Started by the build workflow.
 model: opus
 effort: high
 permissionMode: dontAsk

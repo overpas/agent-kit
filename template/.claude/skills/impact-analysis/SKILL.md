@@ -1,12 +1,12 @@
 ---
 name: impact-analysis
-description: Assess how much functionality and architecture a change could break if it is merged, and publish the impact report as an artifact. Use when the user calls /impact-analysis or asks for the impact of a branch or a commit range outside the feature-build workflow.
+description: Assess how much functionality and architecture a change could break if it is merged, and publish the impact report as an artifact. Use when the user calls /impact-analysis or asks for the impact of a branch or a commit range outside the build workflow.
 argument-hint: "[<base>] [<head>]"
 ---
 
 # Impact analysis
 
-The feature-build workflow ends with this analysis. This skill runs it on any range of commits.
+The build workflow ends with this analysis. This skill runs it on any range of commits.
 
 ## 1. Range
 

@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 
-_WORKFLOW = Path(__file__).resolve().parents[2] / ".claude/workflows/feature-build.js"
+_WORKFLOW = Path(__file__).resolve().parents[2] / ".claude/workflows/build.js"
 _BASE = "4fef0451"
 _HARNESS = """
 import { readFileSync } from 'node:fs'
@@ -127,7 +127,7 @@ def _run(args, responses):
 
 
 @unittest.skipUnless(shutil.which("node"), "node is missing")
-class FeatureBuildTests(unittest.TestCase):
+class BuildTests(unittest.TestCase):
 
     def test_clean_run_implements_verifies_reviews_and_demos(self):
 
