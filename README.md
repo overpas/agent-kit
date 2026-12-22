@@ -1,7 +1,7 @@
 # agent-kit
 
 A stack-agnostic agent setup for Claude Code: the feature factory, `/implement`, the
-`feature-build` workflow, the review, demo and impact agents, the gate runner, the guideline guard
+`build` workflow, the review, demo and impact agents, the gate runner, the guideline guard
 and the drift check. The kit holds only the process. Each project gives its stack details through
 the ports in `.agent-kit/config.json`.
 

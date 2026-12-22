@@ -4,9 +4,10 @@
 
 ### Do
 
-- Use ASD-STE100.
-- Be concise.
-- Use progressive disclosure in responses. Do not dump all the details at once.
+- Start each reply with the result and what the user must decide or do. Always include failures and
+  anything not verified. Leave out other supporting detail, and say in one line what you left out,
+  so that the user can ask for it.
+- Format replies in plain Markdown with no HTML tags, because some clients show the tags as text.
 - Always start work in a new git branch from `main`, unless the user names another base branch.
   Obey "Git".
 - Don't leave any files unstaged and uncommitted. Either stage and commit or add to `.gitignore` if

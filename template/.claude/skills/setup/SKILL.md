@@ -69,6 +69,5 @@ Each round holds 1-4 questions. Skip a question when the scan answers it.
 
 ## 5. Report
 
-At most four points, so that the user sees only what to act on: the levels and their gates in one
-line each, the open work for the user (a failing gate, a missing test layer, a device), and the
-branch.
+Tell the user only what to act on or check: the levels with their gates, the open work for the user
+(a failing gate, a missing test layer, a device), and the branch.

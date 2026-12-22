@@ -1,6 +1,6 @@
 ---
 name: demo
-description: Builds the local HTML demo of a finished feature factory branch, with videos and screenshots from the devices of the project, or the change showcase of an /implement branch. Started by the feature-build workflow.
+description: Builds the local HTML demo of a finished feature factory branch, with videos and screenshots from the devices of the project, or the change showcase of an /implement branch. Started by the build workflow.
 model: opus
 effort: medium
 permissionMode: acceptEdits

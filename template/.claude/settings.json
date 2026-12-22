@@ -9,7 +9,7 @@
       "Bash(git worktree remove --force build/feature-factory/*)",
       "Bash(python3 scripts/feature-factory/*)",
       "Bash(python3 scripts/setup/*)",
-      "Workflow(feature-build)"
+      "Workflow(build)"
     ]
   },
   "hooks": {

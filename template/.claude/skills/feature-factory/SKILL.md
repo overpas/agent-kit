@@ -1,6 +1,6 @@
 ---
 name: feature-factory
-description: Run the feature factory for a new feature - settle each decision with the user on a visual decision board, write the business spec, an optional UI/UX design in Claude Design, a plan with mandatory verification gates, an optional technical design with decision records, then hand off to the feature-build workflow, which implements, verifies, reviews and demos the feature without the user. Use only when the user calls /feature-factory.
+description: Run the feature factory for a new feature - settle each decision with the user on a visual decision board, write the business spec, an optional UI/UX design in Claude Design, a plan with mandatory verification gates, an optional technical design with decision records, then hand off to the build workflow, which implements, verifies, reviews and demos the feature without the user. Use only when the user calls /feature-factory.
 argument-hint: "<feature intent>"
 disable-model-invocation: true
 ---
@@ -68,8 +68,8 @@ step 5, no step asks the user anything.
     no round. For each open decision, also a trigger of step 4, take the recommended option, add
     it to `assumed/` on the board and write it in the plan as `Assumed: <decision>`. Continue to
     step 5 in the same turn. Step 6 reports the `Assumed:` decisions to the user.
-- Explore with CodeGraph and the code-conventions references. Read the records in `docs/decisions/`
-  that concern the feature.
+- Explore the code and the code-conventions references. Read the records in `docs/decisions/` that
+  concern the feature.
 - Write the plan with the sections of the plan template, also when plan mode is off.
 - Never write the plan inside the repository and never commit it. Keep it in the plan file of plan
   mode or in the scratchpad directory.
@@ -102,7 +102,7 @@ step 5, no step asks the user anything.
 2. If the session is in manual permission mode, tell the user that the agents can stop on
    permission prompts, and recommend auto mode.
 3. Commit the specs and the ADRs, not the plan, with the message `Specify <feature>`. `baseSha` is this commit.
-4. Call the Workflow tool with `name: "feature-build"` and the `args` from the template. Pass the
+4. Call the Workflow tool with `name: "build"` and the `args` from the template. Pass the
    full plan text.
 5. Tell the user that no more input is necessary, that `/workflows` shows the progress, that the run
    uses and stops the devices of the gates and the demo, and that nobody may change the worktree until the
@@ -120,10 +120,10 @@ When the workflow notification arrives:
 - `failed`: report the reason and the detail, and how to continue. Fix the environment for
   `environment`. Make a new plan for `blocked` or `stalled`; when a review finding stalled, let the
   user decide on the finding first. For `demo-exhausted`, report the defects and restart the build
-  only when the user agrees. For the other reasons, run `/feature-build` again with the same `args`,
+  only when the user agrees. For the other reasons, run `/build` again with the same `args`,
   or relaunch the run with `resumeFromRunId` in the same session.
 - `error`: the `args` are invalid. Correct them and start the workflow again.
-- To restart the build for a defect, also one that the user finds in the demo, start `feature-build`
+- To restart the build for a defect, also one that the user finds in the demo, start `build`
   with the same `args` and `feedback` that names each defect, its evidence and the required change.
   It repeats implementation, verification, review and demo on the branch. A request that
   changes the spec is not a defect: go back to step 1 for it.

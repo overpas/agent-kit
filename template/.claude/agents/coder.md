@@ -1,6 +1,6 @@
 ---
 name: coder
-description: Implements an approved feature factory plan in the current worktree, with tests, and commits the work. Started by the feature-build workflow; asks no questions.
+description: Implements an approved feature factory plan in the current worktree, with tests, and commits the work. Started by the build workflow; asks no questions.
 model: sonnet
 effort: medium
 permissionMode: acceptEdits

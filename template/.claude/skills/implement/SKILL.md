@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Run the short form of the feature factory for a small change or a refactoring - plan in plan mode and settle the open decisions with AskUserQuestion, then hand off to the feature-build workflow, which implements, verifies, reviews the change and builds a showcase of its essential parts without the user. No brainstorm, specs, UI design or technical design. Use only when the user calls /implement.
+description: Run the short form of the feature factory for a small change or a refactoring - plan in plan mode and settle the open decisions with AskUserQuestion, then hand off to the build workflow, which implements, verifies, reviews the change and builds a showcase of its essential parts without the user. No brainstorm, specs, UI design or technical design. Use only when the user calls /implement.
 argument-hint: "<change intent>"
 disable-model-invocation: true
 ---
