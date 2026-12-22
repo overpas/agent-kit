@@ -68,8 +68,8 @@ step 5, no step asks the user anything.
     no round. For each open decision, also a trigger of step 4, take the recommended option, add
     it to `assumed/` on the board and write it in the plan as `Assumed: <decision>`. Continue to
     step 5 in the same turn. Step 6 reports the `Assumed:` decisions to the user.
-- Explore with CodeGraph and the code-conventions references. Read the records in `docs/decisions/`
-  that concern the feature.
+- Explore the code and the code-conventions references. Read the records in `docs/decisions/` that
+  concern the feature.
 - Write the plan with the sections of the plan template, also when plan mode is off.
 - Never write the plan inside the repository and never commit it. Keep it in the plan file of plan
   mode or in the scratchpad directory.

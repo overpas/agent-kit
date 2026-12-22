@@ -4,8 +4,6 @@
 
 ### Do
 
-- Use ASD-STE100.
-- Be concise.
 - Use progressive disclosure in responses. Do not dump all the details at once.
 - Always start work in a new git branch from `main`, unless the user names another base branch.
   Obey "Git".
