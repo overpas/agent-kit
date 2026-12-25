@@ -5,6 +5,7 @@ import argparse
 import json
 import re
 import shlex
+import shutil
 import subprocess
 import sys
 import textwrap
@@ -24,6 +25,9 @@ KIT_HOOK = ".agent-kit/hooks/pre-commit"
 PRE_COMMIT, COMMIT_MSG = "pre-commit", "commit-msg"
 CHANGELOG_MODES = ("github", "file")
 GITHUB_REMOTE = re.compile(r"(?:^|@|//)(?:[\w.-]+@)?github\.com[:/]")
+GITHUB_REFERENCES = ".claude/skills/setup/references/github"
+GITHUB_FOLDER = ".github"
+GITHUB_TEMPLATES = ("ISSUE_TEMPLATE/*", "PULL_REQUEST_TEMPLATE/*", "pull_request_template.md")
 HOOK_LINE = "- The pre-commit hook:"
 PLACEHOLDER = re.compile(r"^\s*(?:- )?<[A-Z]", re.MULTILINE)
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]*")
@@ -226,6 +230,19 @@ def stub_problems(root: Path) -> list[str]:
     return problems
 
 
+def missing_templates(root: Path) -> list[str]:
+    source = root / GITHUB_REFERENCES
+    names = sorted(path.relative_to(source).as_posix() for pattern in GITHUB_TEMPLATES for path in source.glob(pattern))
+    return [name for name in names if not (root / GITHUB_FOLDER / name).exists()]
+
+
+def copy_templates(root: Path) -> None:
+    for name in missing_templates(root):
+        target = root / GITHUB_FOLDER / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(root / GITHUB_REFERENCES / name, target)
+
+
 def scan(root: Path, as_json: bool) -> int:
     files = project_files(root)
     hook = hook_state(root)
@@ -236,7 +253,7 @@ def scan(root: Path, as_json: bool) -> int:
             base = load_config(root).get("baseBranch")
         except Error:
             base = None
-        facts = {"open": problems, "suffixes": suffixes(files), "testDirs": test_dirs(files), "hook": hook, "drift": drifted, "baseBranch": base, "defaultBranch": default_branch(root), "github": bool(GITHUB_REMOTE.search(git(root, "remote", "get-url", "origin")))}
+        facts = {"open": problems, "suffixes": suffixes(files), "testDirs": test_dirs(files), "hook": hook, "drift": drifted, "baseBranch": base, "defaultBranch": default_branch(root), "github": bool(GITHUB_REMOTE.search(git(root, "remote", "get-url", "origin"))), "missingTemplates": missing_templates(root)}
         print(json.dumps(facts, indent=2))
     else:
         for line in problems:
@@ -436,10 +453,14 @@ def apply(root: Path, plan_path: Path) -> int:
         raise Error(f"plan: {error}") from error
     if not isinstance(plan, dict):
         raise Error("plan: must hold an object")
+    if not isinstance(plan.get("githubTemplates", False), bool):
+        raise Error("plan: githubTemplates must be true or false")
     entries = gate_entries(plan) if "levels" in plan else None
     write_config(root, plan, None if entries is None else build_gates(entries))
     hook = install_hook(root)
     write_agents(root, plan, entries, hook)
+    if plan.get("githubTemplates"):
+        copy_templates(root)
     for problem in hook_problems(root):
         print(problem)
     return 0

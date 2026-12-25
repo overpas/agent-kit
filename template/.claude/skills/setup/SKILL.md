@@ -27,7 +27,7 @@ verification. It does the mechanical work and asks the user only for the decisio
 
 - Run `python3 scripts/setup/setup.py scan --json`. It gives the open items, the file suffixes,
   the test folders, the hook state, the drift, the base branch, the default branch of the
-  remote and whether the remote is on GitHub.
+  remote, whether the remote is on GitHub and the issue and pull request templates that are missing.
 - Read the build files, the linter configs, the CI files and the test folders that it points at.
   Find the stack, the linters, the test commands and the conventions of the code.
 - Find the module of the stack, as the defaults reference defines it, and the rule that finds it.
@@ -57,7 +57,8 @@ Each round holds 1-4 questions. Skip a question when the scan answers it.
 - If `apply` reports a hook of the project, add a call to the kit hook of the same name to it. The
   `commit-msg` hook gets the path of the message file as its argument.
 - With Conventional Commits and a GitHub remote, copy the workflows of `references/github/` to
-  `.github/workflows/` and fill them as the defaults reference tells.
+  `.github/workflows/`, and add the missing issue and pull request templates with `githubTemplates`
+  in the plan. Fill both as the defaults reference tells.
 - Write the lint config, its baseline and the sample tests that the user accepted.
 - Exclude `.claude/` from each linter, because `.claude/workflows/` holds workflow scripts with a
   top-level `return`, not modules.
