@@ -61,6 +61,7 @@
     "__pycache__/"
   ],
   "settings": {
+    "enableWorkflows": true,
     "enabledPlugins": {
       "ponytail@ponytail": true
     },
