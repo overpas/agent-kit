@@ -67,6 +67,21 @@ class KitTest(unittest.TestCase):
                         found.append(f"{path.relative_to(_TEMPLATE)}:{number}: {line.strip()}")
         self.assertEqual([], found)
 
+    def test_workflows_give_the_text_of_a_user_to_a_step_only_through_env(self):
+        names = []
+        for path in sorted((_TEMPLATE / ".claude/skills/setup/references/github").glob("*.yml")):
+            names.append(path.name)
+            inside = None
+            for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                indent = len(line) - len(line.lstrip())
+                if inside is not None and line.strip() and indent <= inside:
+                    inside = None
+                if line.strip().removeprefix("- ").startswith("run:"):
+                    inside = indent
+                if inside is not None:
+                    self.assertNotIn("${{", line, f"{path.name}:{number}")
+        self.assertEqual(["pr-title.yml", "release.yml"], names)
+
     @unittest.skipUnless(shutil.which("uvx"), "uvx is missing")
     def test_a_new_project_has_no_drift(self):
         with tempfile.TemporaryDirectory() as directory:
