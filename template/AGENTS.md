@@ -74,6 +74,12 @@ writing rules, but it may keep names, versions and dated facts when they are the
 - At the end commit all the work. Keep the branch and report its name. Do not merge it, unless the
   user calls the branch-merging skill.
 - Fixes, corrections, improvements belong in the same branch.
+- When `commits.conventional` in `.agent-kit/config.json` is true, write each commit message and
+  pull request title as `<type>[(<scope>)][!]: <description>`, because the next version and the
+  changelog come from them. A breaking change gets `!` and a `BREAKING CHANGE:` footer that tells
+  the user what to do. Enforced by: `.agent-kit/hooks/commit-msg` and the pull request title check.
+- With this format, a branch lands on the base branch as one squash commit with the pull request
+  title as its message, so that each changelog entry is one finished change.
 - If the repo has remotes, create a PR when done.
 
 ## Agent kit

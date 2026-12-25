@@ -20,6 +20,7 @@ without questions to the user. When a step says "stop", delete nothing and repor
   such worktree, `S` is empty.
 - `OWN`: `S` is the worktree of this session, `git rev-parse --show-toplevel`, and `S` is not `M`.
 - `T`: a temporary worktree that step 2 creates. At the start, `T` is empty.
+- `SQUASH`: `commits.conventional` in `.agent-kit/config.json` is true.
 
 ## Steps
 
@@ -47,7 +48,11 @@ without questions to the user. When a step says "stop", delete nothing and repor
    - Run `git -C M checkout BASE`.
    - If `git merge-base --is-ancestor BASE B` fails again, another session merged meanwhile:
      go back to step 2.
-   - Run `git -C M merge --no-ff B -m "Merge branch 'B' into BASE"`.
+   - Without `SQUASH`, run `git -C M merge --no-ff B -m "Merge branch 'B' into BASE"`.
+   - With `SQUASH`, run `git -C M merge --squash B`, then `git -C M commit` with one message in the
+     format of the Git rules of AGENTS.md. It describes the result of the whole branch for the
+     changelog, not its steps. Keep each `BREAKING CHANGE:` footer and each
+     `This reverts commit <sha>.` line of the branch in the body, because the release reads them.
 4. **Remove the worktree of `B`.**
    - If `OWN`, run `git -C M worktree remove S`.
    - If `T` is not empty, run `git -C M worktree remove T`.
@@ -60,7 +65,10 @@ without questions to the user. When a step says "stop", delete nothing and repor
      still exists, `git -C M branch -d worktree-<name>`.
    - `git -C M branch -d` for each branch in `D`. Keep a branch in `D` that a worktree has
      checked out.
-   - Use `-d` only. If git refuses, keep the branch and report it.
+   - Use `-d`. If git refuses, keep the branch and report it. The exception is `SQUASH`: git does
+     not see a squashed branch as merged, so use `-D` when the branch adds nothing to `BASE`. This is
+     true only when `git -C M merge-tree --write-tree BASE <branch>` succeeds and prints the same
+     hash as `git -C M rev-parse BASE^{tree}`.
 6. **Report** the merge commit (`git -C M log --oneline -1`), the deleted branches, the branches
    kept, and that `M` is on `BASE`. Tell that new edits need `EnterWorktree` first, because edits
    in `M` are blocked.

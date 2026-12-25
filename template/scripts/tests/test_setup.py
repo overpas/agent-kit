@@ -82,6 +82,7 @@ class SetupTest(unittest.TestCase):
             [
                 ".agent-kit/config.json: no gates",
                 ".agent-kit/config.json: no module rules for the impact analysis",
+                ".agent-kit/config.json: no decision on Conventional Commits",
                 ".agent-kit/demo.md: placeholders left",
                 ".claude/skills/code-conventions/SKILL.md: placeholders left",
                 "AGENTS.md: placeholders left",
@@ -120,6 +121,58 @@ class SetupTest(unittest.TestCase):
             self.assertEqual(2, code, name)
             self.assertIn("is not a branch name", output)
         self.assertEqual("develop", json.loads((self.root / setup.CONFIG).read_text(encoding="utf-8"))["baseBranch"])
+
+    def test_scan_json_tells_a_github_remote(self):
+        self.assertFalse(json.loads(self.run_main("scan", "--json")[1])["github"])
+
+        _git(self.root, "remote", "add", "origin", "https://example.com/github.com-mirror/app.git")
+        self.assertFalse(json.loads(self.run_main("scan", "--json")[1])["github"])
+        for url in ("git@github.com:owner/app.git", "https://github.com/owner/app.git", "ssh://git@github.com/owner/app.git"):
+            _git(self.root, "remote", "set-url", "origin", url)
+            self.assertTrue(json.loads(self.run_main("scan", "--json")[1])["github"], url)
+
+    def test_the_decision_on_the_commit_format_closes_its_open_item(self):
+        for plan, expected in (
+            ({"commits": {"conventional": False}}, []),
+            ({"commits": {"conventional": True}}, [".agent-kit/config.json: no place for the changelog"]),
+            ({"commits": {"conventional": True}, "release": {"changelog": "file", "prepare": ["tools/version"]}}, []),
+        ):
+            with self.subTest(plan=plan):
+                self.assertEqual((0, ""), self.run_main("apply", self.plan(plan)))
+
+                config = json.loads((self.root / setup.CONFIG).read_text(encoding="utf-8"))
+                self.assertEqual(plan, {key: config[key] for key in plan})
+                self.assertEqual(expected, setup.commit_problems(config))
+
+    def test_apply_rejects_bad_commit_and_release_values(self):
+        for plan in (
+            {"commits": {"conventional": "yes"}},
+            {"commits": {}},
+            {"release": {"changelog": "wiki"}},
+            {"release": {"changelog": "file", "prepare": "tools/version"}},
+            {"release": {"changelog": "file", "extra": 1}},
+        ):
+            with self.subTest(plan=plan):
+                self.assertEqual(2, self.run_main("apply", self.plan(plan))[0])
+
+    def test_reports_a_commit_message_hook_that_does_not_call_the_kit(self):
+        _write(self.root, ".hooks/pre-commit", "#!/bin/sh\n.agent-kit/hooks/pre-commit\n")
+        _git(self.root, "config", "core.hooksPath", ".hooks")
+        self.assertEqual([], setup.hook_problems(self.root))
+
+        self.run_main("apply", self.plan({"commits": {"conventional": True}}))
+
+        self.assertEqual(["commit-msg hook: .hooks/commit-msg does not call .agent-kit/hooks/commit-msg"], setup.hook_problems(self.root))
+        _write(self.root, ".hooks/commit-msg", "#!/bin/sh\n.agent-kit/hooks/commit-msg \"$1\"\n")
+        self.assertEqual([], setup.hook_problems(self.root))
+
+    def test_apply_does_not_hide_a_commit_message_hook_of_the_project(self):
+        _write(self.root, ".git/hooks/commit-msg", "#!/bin/sh\nother\n")
+
+        code, output = self.run_main("apply", self.plan({}))
+
+        self.assertEqual((0, "pre-commit hook: not installed\n"), (code, output))
+        self.assertEqual("", setup.git(self.root, "config", "--get", "core.hooksPath"))
 
     def test_apply_orders_the_gates_by_level_and_adds_the_kit_tests(self):
         plan = self.plan({
@@ -228,7 +281,7 @@ class SetupTest(unittest.TestCase):
             self.assertIn(message, output)
 
     def test_a_done_project_scans_quietly(self):
-        self.run_main("apply", self.plan({"levels": {"static": [{"id": "lint", "command": ["true"]}]}, "modules": {"folders": ["src/*"]}}))
+        self.run_main("apply", self.plan({"levels": {"static": [{"id": "lint", "command": ["true"]}]}, "modules": {"folders": ["src/*"]}, "commits": {"conventional": False}}))
         _write(self.root, setup.DEMO, "# Demo\n\n- None.\n")
         _write(self.root, setup.CONVENTIONS, "# Conventions\n\n- Keep it small.\n")
 

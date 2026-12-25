@@ -97,11 +97,15 @@ step 5, no step asks the user anything.
 
 ## 5. Hand-off
 
+When the Workflow tool is not available, stop here and tell the user to turn on `enableWorkflows` in
+the Claude Code settings. Do not build in the session instead, because nobody reviews that work.
+
 1. Run `python3 scripts/feature-factory/gates.py preflight --demo <platforms> <gates>`. On
    `env-error`, tell the user what to fix and continue only when the user confirms.
 2. If the session is in manual permission mode, tell the user that the agents can stop on
    permission prompts, and recommend auto mode.
-3. Commit the specs and the ADRs, not the plan, with the message `Specify <feature>`. `baseSha` is this commit.
+3. Commit the specs and the ADRs, not the plan, with the message `Specify <feature>`, or
+   `docs(<slug>): specify <feature>` with Conventional Commits. `baseSha` is this commit.
 4. Call the Workflow tool with `name: "build"` and the `args` from the template. Pass the
    full plan text.
 5. Tell the user that no more input is necessary, that `/workflows` shows the progress, that the run
@@ -117,6 +121,8 @@ When the workflow notification arrives:
   problem first: when one is a defect that the branch causes, restart the build as below without a
   question, one time at most. Publish and report the impact report as step 3 of the
   [impact-analysis skill](../impact-analysis/SKILL.md) tells, from the `impact` path of the result.
+  Leave out the demo and the impact report when the result has none, because the kind of the build
+  decides this.
 - `failed`: report the reason and the detail, and how to continue. Fix the environment for
   `environment`. Make a new plan for `blocked` or `stalled`; when a review finding stalled, let the
   user decide on the finding first. For `demo-exhausted`, report the defects and restart the build

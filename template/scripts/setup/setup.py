@@ -21,6 +21,9 @@ AGENTS = "AGENTS.md"
 END = "<!-- agent-kit:end -->"
 KIT_HOOKS = ".agent-kit/hooks"
 KIT_HOOK = ".agent-kit/hooks/pre-commit"
+PRE_COMMIT, COMMIT_MSG = "pre-commit", "commit-msg"
+CHANGELOG_MODES = ("github", "file")
+GITHUB_REMOTE = re.compile(r"(?:^|@|//)(?:[\w.-]+@)?github\.com[:/]")
 HOOK_LINE = "- The pre-commit hook:"
 PLACEHOLDER = re.compile(r"^\s*(?:- )?<[A-Z]", re.MULTILINE)
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]*")
@@ -120,15 +123,15 @@ def test_dirs(files: list[str]) -> dict[str, int]:
     return dict(counts.most_common(40))
 
 
-def hook_state(root: Path) -> dict:
+def hook_state(root: Path, name: str = PRE_COMMIT) -> dict:
     configured = git(root, "config", "--get", "core.hooksPath")
     if configured.rstrip("/") == KIT_HOOKS:
         return {"state": "kit"}
     if configured:
         path = Path(configured) if Path(configured).is_absolute() else root / configured
-        path = path / "pre-commit"
+        path = path / name
     else:
-        found = git(root, "rev-parse", "--git-path", "hooks/pre-commit")
+        found = git(root, "rev-parse", "--git-path", f"hooks/{name}")
         path = Path(found) if Path(found).is_absolute() else root / found
         if not path.is_file():
             return {"state": "none"}
@@ -136,24 +139,44 @@ def hook_state(root: Path) -> dict:
         shown = path.resolve().relative_to(root.resolve()).as_posix()
     except ValueError:
         shown = str(path)
-    calls = path.is_file() and KIT_HOOK in path.read_text(encoding="utf-8", errors="replace")
+    calls = path.is_file() and f"{KIT_HOOKS}/{name}" in path.read_text(encoding="utf-8", errors="replace")
     return {"state": "chained" if calls else "foreign", "path": shown}
 
 
 def install_hook(root: Path) -> dict:
     state = hook_state(root)
-    if state["state"] == "none":
+    if state["state"] == "none" and hook_state(root, COMMIT_MSG)["state"] == "none":
         subprocess.run(["git", "-C", str(root), "config", "core.hooksPath", KIT_HOOKS], check=True, capture_output=True)
         return {"state": "kit"}
     return state
 
 
-def hook_problem(state: dict) -> str | None:
-    if state["state"] == "none":
-        return "pre-commit hook: not installed"
-    if state["state"] == "foreign":
-        return f"pre-commit hook: {state['path']} does not call {KIT_HOOK}"
-    return None
+def hook_problems(root: Path) -> list[str]:
+    names = [PRE_COMMIT, COMMIT_MSG] if conventional(root) else [PRE_COMMIT]
+    problems = []
+    for name in names:
+        state = hook_state(root, name)
+        if state["state"] == "none":
+            problems.append(f"{name} hook: not installed")
+        elif state["state"] == "foreign":
+            problems.append(f"{name} hook: {state['path']} does not call {KIT_HOOKS}/{name}")
+    return problems
+
+
+def conventional(root: Path) -> bool:
+    try:
+        return load_config(root).get("commits", {}).get("conventional") is True
+    except Error:
+        return False
+
+
+def commit_problems(config: dict) -> list[str]:
+    decision = config.get("commits", {}).get("conventional")
+    if not isinstance(decision, bool):
+        return [f"{CONFIG}: no decision on Conventional Commits"]
+    if decision and config.get("release", {}).get("changelog") not in CHANGELOG_MODES:
+        return [f"{CONFIG}: no place for the changelog"]
+    return []
 
 
 def drift(root: Path) -> list[str]:
@@ -194,6 +217,7 @@ def stub_problems(root: Path) -> list[str]:
             problems.append(f"{CONFIG}: no gates")
         if not module_rules(config):
             problems.append(f"{CONFIG}: no module rules for the impact analysis")
+        problems += commit_problems(config)
     except Error as error:
         problems.append(str(error))
     for name, text in ((DEMO, read(root, DEMO)), (CONVENTIONS, read(root, CONVENTIONS)), (AGENTS, project_part(read(root, AGENTS)))):
@@ -206,13 +230,13 @@ def scan(root: Path, as_json: bool) -> int:
     files = project_files(root)
     hook = hook_state(root)
     drifted = drift(root)
-    problems = stub_problems(root) + [line for line in [hook_problem(hook)] if line] + [f"drift: {line}" for line in drifted]
+    problems = stub_problems(root) + hook_problems(root) + [f"drift: {line}" for line in drifted]
     if as_json:
         try:
             base = load_config(root).get("baseBranch")
         except Error:
             base = None
-        facts = {"open": problems, "suffixes": suffixes(files), "testDirs": test_dirs(files), "hook": hook, "drift": drifted, "baseBranch": base, "defaultBranch": default_branch(root)}
+        facts = {"open": problems, "suffixes": suffixes(files), "testDirs": test_dirs(files), "hook": hook, "drift": drifted, "baseBranch": base, "defaultBranch": default_branch(root), "github": bool(GITHUB_REMOTE.search(git(root, "remote", "get-url", "origin")))}
         print(json.dumps(facts, indent=2))
     else:
         for line in problems:
@@ -297,6 +321,8 @@ def setup_section(plan: dict, hook: dict, current: str | None) -> str:
         lines = [item for item in bullets(current) if not item.startswith(HOOK_LINE)]
     if hook["state"] == "kit":
         lines.append(f"{HOOK_LINE} `git config core.hooksPath {KIT_HOOKS}`.")
+    elif hook["state"] == "none":
+        lines.append(f"{HOOK_LINE} call `{KIT_HOOK}` from the hooks of the project.")
     else:
         lines.append(f"{HOOK_LINE} `{hook['path']}` calls `{KIT_HOOK}`.")
     return "\n".join(lines)
@@ -356,12 +382,35 @@ def module_paths(plan: dict) -> dict:
     return {"moduleMarkers": modules.get("markers", []), "moduleFolders": modules.get("folders", []), "moduleExclude": exclude}
 
 
+def commits_block(plan: dict) -> dict:
+    commits = plan["commits"]
+    if not isinstance(commits, dict) or set(commits) != {"conventional"} or not isinstance(commits["conventional"], bool):
+        raise Error("plan: commits needs only the key conventional, true or false")
+    return commits
+
+
+def release_block(plan: dict) -> dict:
+    release = plan["release"]
+    if not isinstance(release, dict) or set(release) - {"changelog", "prepare"}:
+        raise Error("plan: release needs only the keys changelog and prepare")
+    if release.get("changelog") not in CHANGELOG_MODES:
+        raise Error(f"plan: release.changelog must be one of {', '.join(CHANGELOG_MODES)}")
+    command = release.get("prepare")
+    if command is not None and (not isinstance(command, list) or not command or not all(isinstance(word, str) for word in command)):
+        raise Error("plan: release.prepare must be a command as a list of arguments")
+    return release
+
+
 def write_config(root: Path, plan: dict, gates: list[dict] | None) -> None:
     config = load_config(root)
     if gates is not None:
         config["gates"] = gates
     if "baseBranch" in plan:
         config["baseBranch"] = branch_name(root, plan["baseBranch"])
+    if "commits" in plan:
+        config["commits"] = commits_block(plan)
+    if "release" in plan:
+        config["release"] = release_block(plan)
     if "preCommit" in plan:
         config["preCommit"] = plan["preCommit"]
     integrity = config.setdefault("integrity", {})
@@ -391,8 +440,7 @@ def apply(root: Path, plan_path: Path) -> int:
     write_config(root, plan, None if entries is None else build_gates(entries))
     hook = install_hook(root)
     write_agents(root, plan, entries, hook)
-    problem = hook_problem(hook)
-    if problem:
+    for problem in hook_problems(root):
         print(problem)
     return 0
 
