@@ -97,6 +97,9 @@ step 5, no step asks the user anything.
 
 ## 5. Hand-off
 
+When the Workflow tool is not available, stop here and tell the user to turn on `enableWorkflows` in
+the Claude Code settings. Do not build in the session instead, because nobody reviews that work.
+
 1. Run `python3 scripts/feature-factory/gates.py preflight --demo <platforms> <gates>`. On
    `env-error`, tell the user what to fix and continue only when the user confirms.
 2. If the session is in manual permission mode, tell the user that the agents can stop on
