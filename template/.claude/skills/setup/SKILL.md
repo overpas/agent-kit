@@ -52,8 +52,8 @@ Each round holds 1-4 questions. Skip a question when the scan answers it.
 
 - Write a plan file in the scratchpad and run `python3 scripts/setup/setup.py apply <plan>`. It
   writes the base branch, the gates, the commit format, the release values, the integrity, docs and
-  module values of `.agent-kit/config.json`, the Project, Setup and Verification sections of AGENTS.md, and installs
-  the pre-commit hook. The plan format is in the defaults reference.
+  module values of `.agent-kit/config.json`, the Project, Setup and Verification sections of
+  AGENTS.md, and installs the kit hooks. The plan format is in the defaults reference.
 - If `apply` reports a hook of the project, add a call to the kit hook of the same name to it. The
   `commit-msg` hook gets the path of the message file as its argument.
 - With Conventional Commits and a GitHub remote, copy the workflows of `references/github/` to
