@@ -10,7 +10,7 @@ the ports in `.agent-kit/config.json`.
 1. Copy the kit into the project root (an existing file asks before it is replaced):
 
    ```bash
-   uvx copier copy --vcs-ref v0.1.2 https://github.com/overpas/agent-kit.git .
+   uvx copier copy --vcs-ref v0.3.0 https://github.com/overpas/agent-kit.git .
    ```
 
 2. In Claude Code, in the project, type `/edit-guidelines /setup`. The setup skill fills the stubs
