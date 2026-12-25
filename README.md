@@ -1,8 +1,8 @@
 # agent-kit
 
-A stack-agnostic agent setup for Claude Code: the feature factory, `/implement`, the
-`build` workflow, the review, demo and impact agents, the gate runner, the guideline guard
-and the drift check. The kit holds only the process. Each project gives its stack details through
+A stack-agnostic agent setup for Claude Code: the feature factory, a skill for each kind of task,
+the `build` workflow, the review, demo and impact agents, the gate runner, releases from
+Conventional Commits, the guideline guard and the drift check. The kit holds only the process. Each project gives its stack details through
 the ports in `.agent-kit/config.json`.
 
 ## Adopt
@@ -18,6 +18,44 @@ the ports in `.agent-kit/config.json`.
    `.claude/` from the linters, installs the pre-commit hook and commits. It asks only for the
    decisions. `/edit-guidelines` lets it write the protected stubs in that turn.
 
+## Skills
+
+You start each task with the skill of its kind. The skill sets the commit type and says what proves
+that the task is done.
+
+| Skill | For | You approve a plan | How it runs |
+|---|---|---|---|
+| `/feature-factory` | a new feature with a spec | when you take part in the planning | full build |
+| `/implement` | a small feature | yes | full build |
+| `/fix` | a bug, from its proven cause | no | full build |
+| `/refactor` | a better structure with the same behavior | yes | full build |
+| `/perf` | a measured gain in time or memory | yes | light build |
+| `/test` | missing or flaky tests | no | light build |
+| `/docs` | documentation | no | in the session, with a review loop |
+| `/chore` | dependencies, build scripts, CI, tool settings | no | in the session |
+| `/revert` | the removal of a merged change | no | in the session |
+
+A full build has the coder, the gates, both reviewers, the demo and the impact report. A light build
+has the coder, the gates and the code reviewer.
+
+## Commits and releases
+
+`/setup` recommends Conventional Commits with squash merge, and each project can say no. With them:
+
+- The `commit-msg` hook checks each local commit, and the "PR title" workflow checks the title that
+  becomes the message on the base branch.
+- `feat` gives a minor version, `fix` and `perf` give a patch version, and a breaking change gives a
+  major version, or a minor version before 1.0.
+- **On GitHub:** open Actions, select "Release" and press "Run workflow". "Dry run" shows the version
+  and the notes and publishes nothing. "Test build" publishes a prerelease, which never counts for
+  the next stable version. The run stops when CI is not green on the commit.
+- **Without GitHub:** on a clean base branch, run
+  `python3 scripts/versioning/versioning.py tag --dry-run`, then the same command without
+  `--dry-run`. It writes `CHANGELOG.md`, commits and tags. It never pushes.
+
+A project that adopted the kit before this can run `/edit-guidelines /setup` again: the scan shows
+the open decision. Until then nothing changes for it.
+
 ## Update
 
 ```bash
@@ -32,7 +70,7 @@ version.
 
 | Group | Files | On update |
 |---|---|---|
-| Kit-owned | `.claude/agents/`, `.claude/skills/` (except the stub), `.claude/hooks/`, `.claude/workflows/`, `scripts/feature-factory`, `scripts/impact-analysis`, `scripts/setup`, `scripts/docs-lint.py`, `scripts/tests/` (kit tests), `.agent-kit/check.py`, `.agent-kit/hooks/`, `CLAUDE.md` | replaced |
+| Kit-owned | `.claude/agents/`, `.claude/skills/` (except the stub), `.claude/hooks/`, `.claude/workflows/`, `scripts/feature-factory`, `scripts/impact-analysis`, `scripts/setup`, `scripts/versioning`, `scripts/docs-lint.py`, `scripts/tests/` (kit tests), `.agent-kit/check.py`, `.agent-kit/hooks/`, `CLAUDE.md` | replaced |
 | Stubs | `.agent-kit/config.json`, `.agent-kit/demo.md`, `.claude/skills/code-conventions/` | never touched |
 | Shared | `AGENTS.md` (the kit block), `.claude/settings.json` (the kit values), `.gitignore` (the kit lines) | 3-way merge |
 | Project-only | everything else, for example the port scripts | not touched |
@@ -74,6 +112,11 @@ are the problems.
   `moduleExclude`; without module rules the report shows modules as not defined) and
   `dependencies` (a command with `--base --head` that prints the dependency list as JSON).
   `scripts/impact-analysis/impact.py modules` prints the modules of the rules.
+- `commits`: `conventional`, true or false. The `commit-msg` hook, the Git rules of `AGENTS.md` and the
+  merge skill use it. When it is absent, the format is off and the setup scan reports it.
+- `release`: `changelog` (`github`, the notes of the GitHub release, or `file`, a `CHANGELOG.md`) and
+  the optional `prepare`, a command that gets the version as its last argument and writes it into the
+  version files of the project.
 - `docs`: `codeSuffixes` and `modulePattern` for `scripts/docs-lint.py`.
 - `preCommit`: the commands that the pre-commit hook runs last.
 
