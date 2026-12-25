@@ -33,8 +33,8 @@ The steps of a run in the session are in
 - Run `git revert --no-commit <commit>`, with `-m 1` for a merge commit. Resolve a conflict in favor
   of the later work.
 - Commit with the title `revert: <title of the commit>` and this line in the body:
-  `This reverts commit <full hash>.` Put the same line in the description of the pull request, because the release
-  pairs the two changes by it. Without Conventional Commits, use the message that git writes.
+  `This reverts commit <full hash>.` Keep the same line in the text of the pull request, because the
+  release pairs the two changes by it. Without Conventional Commits, use the message that git writes.
 
 ## 4. Check
 
