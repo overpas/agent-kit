@@ -101,7 +101,8 @@ step 5, no step asks the user anything.
    `env-error`, tell the user what to fix and continue only when the user confirms.
 2. If the session is in manual permission mode, tell the user that the agents can stop on
    permission prompts, and recommend auto mode.
-3. Commit the specs and the ADRs, not the plan, with the message `Specify <feature>`. `baseSha` is this commit.
+3. Commit the specs and the ADRs, not the plan, with the message `Specify <feature>`, or
+   `docs(<slug>): specify <feature>` with Conventional Commits. `baseSha` is this commit.
 4. Call the Workflow tool with `name: "build"` and the `args` from the template. Pass the
    full plan text.
 5. Tell the user that no more input is necessary, that `/workflows` shows the progress, that the run

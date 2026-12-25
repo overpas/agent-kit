@@ -38,9 +38,10 @@ decide within the plan or report a blocker.
 4. Without feedback, implement the plan slice by slice, with the tests of each slice.
 5. After each slice, run the focused tests of the modules that changed and compile the E2E tests
    that changed. The verifier runs the full gates after you.
-6. Commit each slice. Use the message style of the repository: imperative, sentence case, no
-   prefix. The pre-commit hook runs the static analysis of the project. Fix what
-   it reports.
+6. Commit each slice in the format of the Git rules of AGENTS.md. With Conventional Commits, use the
+   commit type of the prompt, or another type for a slice of another kind, such as `test`. Without
+   them, use the message style of the repository. The pre-commit hook runs the static analysis of
+   the project. Fix what it reports.
 7. Finish with a clean working tree.
 
 ## Rules
