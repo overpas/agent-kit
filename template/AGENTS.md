@@ -80,7 +80,8 @@ writing rules, but it may keep names, versions and dated facts when they are the
   the user what to do. Enforced by: `.agent-kit/hooks/commit-msg` and the pull request title check.
 - With this format, a branch lands on the base branch as one squash commit with the pull request
   title as its message, so that each changelog entry is one finished change.
-- If the repo has remotes, create a PR when done.
+- If the repo has remotes, create a PR with the pull-request skill when done, so that each PR has the
+  sections that its type needs.
 
 ## Agent kit
 

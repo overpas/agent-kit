@@ -280,6 +280,28 @@ class SetupTest(unittest.TestCase):
             self.assertEqual(2, code, modules)
             self.assertIn(message, output)
 
+    def test_apply_copies_the_missing_github_templates_and_keeps_those_of_the_project(self):
+        names = ["ISSUE_TEMPLATE/config.yml", "ISSUE_TEMPLATE/fix.md", "PULL_REQUEST_TEMPLATE/fix.md", "pull_request_template.md"]
+        for name in [*names, "release.yml"]:
+            _write(self.root, f"{setup.GITHUB_REFERENCES}/{name}", "kit\n")
+        _write(self.root, ".github/ISSUE_TEMPLATE/fix.md", "project\n")
+        self.assertEqual([names[0], *names[2:]], self.missing_templates())
+
+        self.assertEqual((0, ""), self.run_main("apply", self.plan({"githubTemplates": False})))
+        self.assertEqual([names[0], *names[2:]], self.missing_templates())
+
+        self.assertEqual((0, ""), self.run_main("apply", self.plan({"githubTemplates": True})))
+        self.assertEqual([], self.missing_templates())
+        self.assertEqual("project\n", (self.root / ".github/ISSUE_TEMPLATE/fix.md").read_text(encoding="utf-8"))
+        self.assertEqual("kit\n", (self.root / ".github/PULL_REQUEST_TEMPLATE/fix.md").read_text(encoding="utf-8"))
+        self.assertFalse((self.root / ".github/release.yml").exists())
+
+        code, output = self.run_main("apply", self.plan({"githubTemplates": "yes"}))
+        self.assertEqual((2, "plan: githubTemplates must be true or false\n"), (code, output))
+
+    def missing_templates(self):
+        return json.loads(self.run_main("scan", "--json")[1])["missingTemplates"]
+
     def test_a_done_project_scans_quietly(self):
         self.run_main("apply", self.plan({"levels": {"static": [{"id": "lint", "command": ["true"]}]}, "modules": {"folders": ["src/*"]}, "commits": {"conventional": False}}))
         _write(self.root, setup.DEMO, "# Demo\n\n- None.\n")

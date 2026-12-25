@@ -35,6 +35,10 @@ that the task is done.
 | `/chore` | dependencies, build scripts, CI, tool settings | no | in the session |
 | `/revert` | the removal of a merged change | no | in the session |
 
+Each task ends with the `pull-request` skill when the repository has a remote. It fills the pull
+request template of the commit type, and adds the impact summary when the build made an impact report.
+You can also call `/pull-request` for a branch that no task skill made.
+
 A full build has the coder, the gates, both reviewers, the demo and the impact report. A light build
 has the coder, the gates and the code reviewer.
 
@@ -44,6 +48,9 @@ has the coder, the gates and the code reviewer.
 
 - The `commit-msg` hook checks each local commit, and the "PR title" workflow checks the title that
   becomes the message on the base branch.
+- On GitHub, `/setup` also adds an issue template and a pull request template for each commit type, and
+  a short default pull request template for the browser, where GitHub has no choice of template. They
+  belong to the project, so an update of the kit does not change them.
 - `feat` gives a minor version, `fix` and `perf` give a patch version, and a breaking change gives a
   major version, or a minor version before 1.0.
 - **On GitHub:** open Actions, select "Release" and press "Run workflow". "Dry run" shows the version
@@ -54,7 +61,7 @@ has the coder, the gates and the code reviewer.
   `--dry-run`. It writes `CHANGELOG.md`, commits and tags. It never pushes.
 
 A project that adopted the kit before this can run `/edit-guidelines /setup` again: the scan shows
-the open decision. Until then nothing changes for it.
+the open decision and the missing templates. Until then nothing changes for it.
 
 ## Update
 
@@ -73,7 +80,7 @@ version.
 | Kit-owned | `.claude/agents/`, `.claude/skills/` (except the stub), `.claude/hooks/`, `.claude/workflows/`, `scripts/feature-factory`, `scripts/impact-analysis`, `scripts/setup`, `scripts/versioning`, `scripts/docs-lint.py`, `scripts/tests/` (kit tests), `.agent-kit/check.py`, `.agent-kit/hooks/`, `CLAUDE.md` | replaced |
 | Stubs | `.agent-kit/config.json`, `.agent-kit/demo.md`, `.claude/skills/code-conventions/` | never touched |
 | Shared | `AGENTS.md` (the kit block), `.claude/settings.json` (the kit values), `.gitignore` (the kit lines) | 3-way merge |
-| Project-only | everything else, for example the port scripts | not touched |
+| Project-only | everything else, for example the port scripts and `.github/` | not touched |
 
 ## Drift check
 

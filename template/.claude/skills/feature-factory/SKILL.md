@@ -122,7 +122,8 @@ When the workflow notification arrives:
   question, one time at most. Publish and report the impact report as step 3 of the
   [impact-analysis skill](../impact-analysis/SKILL.md) tells, from the `impact` path of the result.
   Leave out the demo and the impact report when the result has none, because the kind of the build
-  decides this.
+  decides this. When the repository has a remote, then do the
+  [pull-request skill](../pull-request/SKILL.md) with this result.
 - `failed`: report the reason and the detail, and how to continue. Fix the environment for
   `environment`. Make a new plan for `blocked` or `stalled`; when a review finding stalled, let the
   user decide on the finding first. For `demo-exhausted`, report the defects and restart the build

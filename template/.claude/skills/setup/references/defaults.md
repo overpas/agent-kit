@@ -86,6 +86,23 @@ wants free text, record `false`, so that the scan stops asking.
 - When the base branch is not the default branch, tell the user that `release.yml` must be on both,
   because GitHub shows the "Run workflow" button only for a workflow file on the default branch.
 
+### GitHub templates
+
+One issue template and one pull request template for each commit type, because each type needs
+different facts. The project owns the copies in `.github/` and can add its own fields. Enforced by:
+`scripts/tests/test_setup.py`, which checks that `apply` never replaces a file of the project.
+
+- When the project has its own template for the purpose of a type, rename it to `<type>.md` before
+  `apply`, so that the issue chooser has no two entries for one purpose. Keep its text.
+- When the project has its own `pull_request_template.md`, add its sections that the kit files do not
+  have to the pull request template of each type, because an agent uses the file of the type.
+- `ISSUE_TEMPLATE/config.yml`: put the owner and the repository in the link. Remove `contact_links`
+  when `gh api "repos/{owner}/{repo}/private-vulnerability-reporting"` does not show `enabled` as true,
+  because the link then leads nowhere.
+- Add to the Environment section of the `fix` issue the commands that print the versions of the
+  product.
+- GitHub shows the issue templates only after they are on the default branch.
+
 ### GitHub settings
 
 Squash merge only, with the title and the description of the pull request as the commit message, so
@@ -116,6 +133,7 @@ rulesets, report this.
   "baseBranch": "<branch>",
   "commits": {"conventional": true},
   "release": {"changelog": "github", "prepare": ["<command>"]},
+  "githubTemplates": true,
   "preCommit": [["<command>", "<argument>"]],
   "codeSuffixes": ["<suffix>"],
   "testPath": "<regex of test file paths>",
@@ -130,4 +148,5 @@ rulesets, report this.
   `envError`. The script adds `level`, the default `when` and the `needs` of the order above.
 - The script adds the kit tests gate to `setup`. Put the tests of the project scripts and hooks
   there too.
+- `githubTemplates` copies each missing issue and pull request template to `.github/`.
 - Leave out a key that the setup does not change.
