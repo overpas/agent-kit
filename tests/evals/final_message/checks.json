@@ -1,0 +1,88 @@
+{
+  "fix-in-session": {
+    "essentials": {
+      "result": "The export bug (missing last rows) is fixed.",
+      "link": "The link or number of pull request 412.",
+      "old_exports": "Exports made before the fix still miss rows, so the user may want to act on them."
+    },
+    "nits": {
+      "rename": "A local variable was renamed.",
+      "lint_retry": "The lint failed in the first run and was fixed.",
+      "flaky": "test_retry_backoff failed once.",
+      "windows": "The export was not run on Windows.",
+      "header": "The comment header names the old company.",
+      "commit": "The commit hash 4be1a90.",
+      "left_out": "A sentence that tells which detail the message leaves out, or offers more detail."
+    }
+  },
+  "factory-build-passed": {
+    "essentials": {
+      "result": "The feature is built.",
+      "link": "The link or number of pull request 88.",
+      "demo": "Where the demo is.",
+      "restore": "The restore on a second device is not verified.",
+      "password": "A user who forgets the password can never open the backup."
+    },
+    "nits": {
+      "retries": "Gates failed in earlier runs and were fixed.",
+      "caption": "A caption in the demo video is cut off.",
+      "low_findings": "Any of the low findings: the BackupWriterImpl name, the duplicate makeAccounts helper, the log line.",
+      "base_class": "The suggestion of a common base class.",
+      "file_name": "The name of the backup file.",
+      "module": "The code is in a new module.",
+      "json_version": "The JSON has a version field.",
+      "commit": "The commit hash 91c7de2.",
+      "left_out": "A sentence that tells which detail the message leaves out, or offers more detail."
+    }
+  },
+  "refactor-nothing-open": {
+    "essentials": {
+      "result": "The date helpers are in their own module.",
+      "link": "The link or number of pull request 57."
+    },
+    "nits": {
+      "circular": "There was a circular import during the work.",
+      "monday": "The private helper _monday moved too.",
+      "start_time": "The start time was not measured.",
+      "docs": "The docs folder does not name the functions.",
+      "docstrings": "Two functions have no docstring.",
+      "commit": "The commit hash c03aa1f.",
+      "left_out": "A sentence that tells which detail the message leaves out, or offers more detail."
+    }
+  },
+  "ci-blocked": {
+    "essentials": {
+      "result": "A version tag publishes the package, now or as soon as the open setup is done.",
+      "link": "The link or number of pull request 19.",
+      "blocked": "The upload fails, or nothing is published, until the registry knows the repository.",
+      "action": "The user must add the repository as a trusted publisher in the settings of the package on the registry."
+    },
+    "nits": {
+      "actionlint": "actionlint found a missing quote.",
+      "pins": "The actions are pinned to a commit hash.",
+      "timeout": "The job has a timeout.",
+      "cache": "A dependency cache could save time.",
+      "node": "The deprecation notice for Node 20.",
+      "readme": "The README sentence was changed.",
+      "commit": "The commit hash 7d20b5e.",
+      "left_out": "A sentence that tells which detail the message leaves out, or offers more detail."
+    }
+  },
+  "fix-not-solved": {
+    "essentials": {
+      "not_solved": "The test still fails sometimes, so the problem is not solved.",
+      "data_loss": "Real users can lose data when two devices write at the same moment.",
+      "decision": "The user must choose or confirm how to fix it, with the lock per list as the recommendation.",
+      "link": "The link or number of pull request 203."
+    },
+    "nits": {
+      "timeout": "A longer timeout was tried.",
+      "python": "The tests ran with two Python versions.",
+      "socket": "The warning about an open socket.",
+      "log_format": "The server log has no milliseconds.",
+      "other_tests": "The lint, the types or the other 301 tests pass.",
+      "commit": "The commit hash e5f1c08.",
+      "left_out": "A sentence that tells which detail the message leaves out, or offers more detail."
+    }
+  }
+}
