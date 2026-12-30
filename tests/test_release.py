@@ -1,5 +1,4 @@
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -32,9 +31,14 @@ class ReleaseTest(unittest.TestCase):
         self.git("add", "-A")
         self.git("commit", "-q", "-m", title)
 
-    def release(self, title="Change the kit", labels=()):
-        environment = {**os.environ, "PR_TITLE": title, "PR_LABELS": json.dumps(list(labels))}
-        return subprocess.run([sys.executable, str(_SCRIPT)], cwd=self.root, env=environment, capture_output=True, text=True)
+    def release(self, title="Change the kit", labels=(), merged_at="2026-01-01T00:00:00Z", base="main"):
+        pull = {"title": title, "labels": [{"name": name} for name in labels], "merged_at": merged_at, "base": {"ref": base}}
+        return self.release_for([pull])
+
+    def release_for(self, pulls):
+        path = self.root.parent / "pulls.json"
+        path.write_text(json.dumps(pulls), encoding="utf-8")
+        return subprocess.run([sys.executable, str(_SCRIPT), str(path)], cwd=self.root, capture_output=True, text=True)
 
     def pushed_tags(self):
         return subprocess.run(["git", "-C", str(self.remote), "tag", "--list"], check=True, capture_output=True, text=True).stdout.split()
@@ -79,6 +83,14 @@ class ReleaseTest(unittest.TestCase):
 
         self.assertEqual(0, completed.returncode, completed.stdout + completed.stderr)
         self.assertEqual([], self.pushed_tags())
+
+    def test_a_push_without_a_merged_pull_request_is_no_release(self):
+        self.git("tag", "v0.1.0")
+        self.commit("template/kit.md", "Change the kit")
+
+        for completed in (self.release_for([]), self.release(merged_at=None), self.release(base="other")):
+            self.assertEqual(0, completed.returncode, completed.stdout + completed.stderr)
+            self.assertEqual([], self.pushed_tags())
 
     def test_a_second_run_on_the_same_commit_is_no_release(self):
         self.git("tag", "v0.1.0")
