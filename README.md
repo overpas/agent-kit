@@ -134,4 +134,12 @@ them.
 
 1. Change the template and run `python3 template/.agent-kit/check.py --write-manifest template`.
 2. Run `python3 -m unittest discover -s tests` and, in a project, the kit tests in `scripts/tests/`.
-3. Commit, tag `vX.Y.Z` and push the tag.
+3. For a new feature, put the label `minor` on the pull request before the merge, and for a breaking
+   change the label `major`. Without a label, the patch version goes up.
+4. Merge the pull request. The "Release" workflow runs the tests, tags `main` and pushes the tag. A
+   merge that leaves `template/` and `copier.yml` as in the last version makes no release, because
+   projects would get nothing new.
+
+When the workflow fails, no tag is pushed. Repair the cause in a new pull request, or rerun the
+workflow when the cause was not in the kit: the next successful run releases all changes since the
+last version.
