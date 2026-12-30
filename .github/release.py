@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
 import sys
 
@@ -12,8 +11,13 @@ sys.path.insert(0, str(KIT / "template/scripts/versioning"))
 import versioning
 
 
+BRANCH = "main"
 PRODUCT = ("template", "copier.yml")
 AUTHOR = ("-c", "user.name=github-actions[bot]", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com")
+
+
+def merged_pull_request(pulls: list[dict]) -> dict | None:
+    return next((pull for pull in pulls if pull["merged_at"] and pull["base"]["ref"] == BRANCH), None)
 
 
 def next_version(base: versioning.Version, labels: list[str]) -> versioning.Version:
@@ -39,9 +43,13 @@ def release(root: Path, title: str, labels: list[str]) -> str | None:
     return tag
 
 
-def main() -> int:
+def main(path: str) -> int:
+    pull = merged_pull_request(json.loads(Path(path).read_text(encoding="utf-8")))
+    if pull is None:
+        versioning.report("notice", "No release: the push is not the merge of a pull request.")
+        return 0
     try:
-        tag = release(Path.cwd(), os.environ["PR_TITLE"], json.loads(os.environ["PR_LABELS"]))
+        tag = release(Path.cwd(), pull["title"], [label["name"] for label in pull["labels"]])
     except versioning.Error as error:
         versioning.report("error", str(error))
         return 1
@@ -50,4 +58,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(sys.argv[1]))
