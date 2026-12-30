@@ -79,7 +79,7 @@ class KitTest(unittest.TestCase):
 
     def test_workflows_give_the_text_of_a_user_to_a_step_only_through_env(self):
         names = []
-        for path in sorted((_TEMPLATE / ".claude/skills/setup/references/github").glob("*.yml")):
+        for path in [*sorted(_GITHUB.glob("*.yml")), *sorted((_KIT / ".github/workflows").glob("*.yml"))]:
             names.append(path.name)
             inside = None
             for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
@@ -90,7 +90,7 @@ class KitTest(unittest.TestCase):
                     inside = indent
                 if inside is not None:
                     self.assertNotIn("${{", line, f"{path.name}:{number}")
-        self.assertEqual(["pr-title.yml", "release.yml"], names)
+        self.assertEqual(["pr-title.yml", "release.yml", "release.yml"], names)
 
     def test_each_commit_type_has_an_issue_and_a_pull_request_template(self):
         for folder in ("ISSUE_TEMPLATE", "PULL_REQUEST_TEMPLATE"):
