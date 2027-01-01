@@ -11,6 +11,7 @@
     ".claude/agents/impact-analyst.md": "491799f09e259ec5b46b907e3ccf6b8a287b3987b9d65be2a888ae6b90ba8adc",
     ".claude/agents/verifier.md": "be80bdc83be9aac187ae9165055e648a78e408e963f0e917c568637763256317",
     ".claude/hooks/guidelines-guard.py": "6c8a7faf0724c826d548e568cae65f9d7097962ca78cca96a73e8acac95701cc",
+    ".claude/hooks/update-base-branch.py": "ceba1b0c651d91d12b5c416b7e8f56743753a2a99282f81e7e0e5a5c0da3ee41",
     ".claude/skills/chore/SKILL.md": "cef2865d09dfaa533be254a3932fdfcb31040121fe1b382ed4482cf0a1871529",
     ".claude/skills/docs/SKILL.md": "60b43efd01a67d847f1c047b22cc98f36a4a016e9353f38e1c097a6fa53fd367",
     ".claude/skills/edit-guidelines/SKILL.md": "f279cd8ed6c02e2d5189c0cfa4db054d903d9f58910838a99669965040b44fab",
@@ -73,6 +74,7 @@
     "scripts/tests/test_guidelines_guard.py": "b052c144567a1487ce49de8992f8f38b43a20651afc0725e2ecae073c957fcb1",
     "scripts/tests/test_impact_analysis.py": "3a4d21ff9a0c2d51723760bbfb6c5e1b73797b3709c31111173588197c1ba93e",
     "scripts/tests/test_setup.py": "2465c63667d3124ad3fce38ddac0fd85420ea30375f8e1aa3c24fe23f1c98c27",
+    "scripts/tests/test_update_base_branch.py": "578b74a4f8431ac44ecb402d0af1ceb72a08add4785a9b63b29fd6cf4f282a7b",
     "scripts/tests/test_versioning.py": "44136af6ddcee283bd83d5b1baaf08d32bf08f223e5173a473b9bf95336ae75d",
     "scripts/versioning/versioning.py": "4e3813af6d3d27d5f6dc53510e9754af4c7e6d5298d82c95b4599c1978c1589b"
   },
@@ -106,6 +108,18 @@
             }
           ],
           "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash"
+        }
+      ],
+      "SessionStart": [
+        {
+          "hooks": [
+            {
+              "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/update-base-branch.py\"",
+              "timeout": 30,
+              "type": "command"
+            }
+          ],
+          "matcher": "startup|clear"
         }
       ]
     },
